@@ -1,0 +1,87 @@
+"""Reproduce the pinned installation in a disposable directory with Node 22."""
+from pathlib import Path
+import concurrent.futures, json, re, subprocess, shutil, sys, zipfile
+import xml.etree.ElementTree as ET
+
+def run(*args, cwd='.'):
+    subprocess.run(args,cwd=cwd,check=True)
+
+def read(path):
+    return json.loads(Path(path).read_text())
+
+def fetch(pair):
+    name,entry=pair
+    assert re.fullmatch('[a-zA-Z0-9-]+',name)
+    sha=entry.get('sha') or entry['commit']
+    assert re.fullmatch('[a-f0-9]{40}',sha)
+    repo=entry.get('url','https://github.com/abap-documents/'+name)
+    assert re.fullmatch('https://github.com/[a-zA-Z0-9-]+/[a-zA-Z0-9-]+',repo)
+    dest=root/name
+    dest.mkdir(parents=True,exist_ok=True)
+    run('git','init','-q',cwd=dest)
+    ref='refs/tags/'+entry['tag'] if 'tag' in entry else sha
+    run('git','fetch','--quiet','--depth=1',repo,ref,cwd=dest)
+    assert subprocess.check_output(['git','rev-parse','FETCH_HEAD^{commit}'],cwd=dest,text=True).strip()==sha,name
+    run('git','checkout','--detach','-q',sha,cwd=dest)
+
+def checkout(entries):
+    with concurrent.futures.ThreadPoolExecutor(5) as pool:
+        list(pool.map(fetch,entries.items()))
+
+root=Path('.repos')
+pins=read('releases.json')
+checkout(pins)
+framework={}
+for name in pins:
+    if name.startswith('app-'):
+        for lib,item in read(root/name/'.github/upstream.json').items():
+            if lib in pins:continue
+            if lib in framework:assert framework[lib]==item,lib
+            framework[lib]=item
+checkout(framework)
+objects={}
+combined=Path('combined')
+if combined.exists():shutil.rmtree(combined)
+for name in pins:
+    if name=='templates':continue
+    src=root/name/'src'
+    assert src.exists(),name
+    for p in src.rglob('*.xml'):
+        if p.name=='package.devc.xml':continue
+        obj=p.name.lower()
+        if obj.endswith(('.clas.xml','.intf.xml')):obj=obj.split('.')[0]
+        if obj in objects:raise ValueError((obj,p,objects[obj]))
+        objects[obj]=p
+    shutil.copytree(src,combined/name)
+print(len(objects),'distinct objects',flush=True)
+biz=root/'abap-business-documents'
+run('npm','ci',cwd=biz)
+config=read(biz/'abaplint.jsonc')
+config['global']['files']='/combined/**/*.*'
+filters={'custom-controls':'/src/z2ui5_cl_cci*.clas.abap','ui-toolkit':'/src/00/**/*.*','abap2UI5':'/src/0[0-2]/**/*.*'}
+config['dependencies']=[{'url':v['url'],'folder':'/.repos/'+k,'files':filters.get(k,'/src/**/*.*')} for k,v in framework.items()]
+Path('lint.json').write_text(json.dumps(config,indent=2))
+run(biz/'node_modules/.bin/abaplint','lint.json')
+run('python3','verify.py',cwd=root/'templates')
+# Override only the disposable checkout to exercise the combined release set.
+target=biz/'.github/upstream.json'
+original=target.read_text()
+try:
+    target.write_text(json.dumps({name:pins[name]['sha'] for name in read(target)}))
+    run('npm','test',cwd=biz)
+finally:
+    target.write_text(original)
+run('node','scenario.mjs')
+out=Path('results')
+xml=ET.parse(out/'order.xml')
+assert xml.findtext('.//{*}DuePayableAmount')=='293.81'
+assert xml.findtext('.//{*}ExchangedDocument/{*}ID')=='DEMO-42'
+with zipfile.ZipFile(out/'order.docx') as doc:
+    assert doc.testzip() is None
+    word=''.join(ET.fromstring(doc.read('word/document.xml')).itertext())
+ET.parse(out/'order.svg')
+pdf=subprocess.check_output(['pdftotext',out/'order.pdf','-'],text=True)
+for document in (word,pdf,(out/'order.html').read_text()):
+    assert 'DEMO-42' in document and 'Example AG' in document and '293.81' in document,document[:250]
+assert 'DEMO-42' in (out/'order.zpl').read_text()
+print('All format checks passed.')
