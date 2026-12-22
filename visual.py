@@ -36,3 +36,16 @@ for dpi in [203,300,600]:
     code=check_output(['zbarimg','--quiet','--raw',path])
     assert b'00340123450000000024' in code,(name,code)
     print(name,'SSCC verified')
+
+# Compare every supplied pack with the checked-in rendering made by a second rasterizer.
+packs=json.loads((templates/'packs/index.json').read_text())
+for item in packs:
+    folder=templates/item['dir']
+    image=preview(folder/'output.pdf',out/item['id'])
+    reference=Image.open(folder/'preview.png').convert('RGB')
+    diff=ImageChops.difference(image.resize(reference.size),reference)
+    diff.save(out/(item['id']+'-diff.png'))
+    distance=sum(ImageStat.Stat(diff).mean)/3
+    assert distance<12,(item['id'],distance)
+    distances[item['id']]=distance
+(out/'visual.json').write_text(json.dumps(distances,indent=2))

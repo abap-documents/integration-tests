@@ -8,11 +8,22 @@ try{
  await home.goto(url);
  await home.selectOption('#task','full',{timeout:15000});
  await home.selectOption('#target','-702');
- assert.equal(await home.locator('#packages a').count(),9);
+ const manifest=JSON.parse((await import('node:fs')).readFileSync('releases.json'));
+ assert.equal(await home.locator('#packages a').count(),12);
+ for(const [repo,entry] of Object.entries(manifest)){
+   if(repo.startsWith('abap-')&&repo!=='abap-textblocks')assert.ok((await home.locator('#packages').innerText()).includes(repo+' '+entry.tag+'-702'),repo);
+ }
  assert.match(await home.locator('#packages').innerText(),new RegExp(JSON.parse((await import('node:fs')).readFileSync('releases.json'))['abap-output'].tag.replaceAll('.', '[.]')+'-702'));
  await home.fill('#search','Word');
  assert.ok(await home.locator('section[aria-labelledby="tools"] li:visible').count()>=1);
- console.log('installer OK');
+ await home.selectOption('#group','sales');
+ assert.equal(await home.locator('#packs article').count(),4);
+ await home.selectOption('#design','Modern');
+ assert.equal(await home.locator('#packs article').count(),1);
+ await home.goto(url+'app-branding-editor/');
+ await home.selectOption('#name','Industrial');
+ assert.equal(await home.inputValue('#primary'),'#303947');
+ console.log('installer, gallery and brand OK');
  for(const path of ['docs/get-started/de.html','docs/get-started/business.html','docs/abap-output/']){
  const r=await home.goto(url+path);console.log(path,r.status());assert.equal(r.status(),200);
  }
@@ -31,7 +42,7 @@ try{
    if(label==='Invoice'){
     await page.click('#generate');
     await page.waitForSelector('#files a');
-    assert.match(await page.frameLocator('iframe').locator('body').innerText(),/293.81/);
+    assert.match(await page.frameLocator('iframe[title="Generated order"]').locator('body').innerText(),/293.81/);
    }
    await page.getByRole('button',{name:label,exact:true}).click();
    await page.waitForURL(/app-(?!document-studio)/,{timeout:15000,waitUntil:'domcontentloaded'});

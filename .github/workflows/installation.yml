@@ -21,9 +21,15 @@ jobs:
           node-version: '22'
       - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr libreoffice-writer fonts-liberation librsvg2-bin zbar-tools python3-pil
       - run: python3 check.py
+      - run: python3 contracts.py
       - run: python3 dependencies.py
+      - run: node cases.mjs
+      - run: node performance.mjs
+      - run: python3 format_matrix.py
+      - run: python3 -m unittest discover -s .repos/abap-output/worker
       - run: python3 scans.py
       - run: python3 visual.py
+      - run: python3 history.py
       - run: python3 messages.py
       - name: Verify the private review cycle in Chromium
         run: |

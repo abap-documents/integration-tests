@@ -1,5 +1,9 @@
 # Changes
 
+## 0.3.0
+
+Check public declarations, price calculations up to 10,000 rows, six-format output through 100 rows and 25 additional visual references.
+
 ## 0.2.0
 
 Check paired 702 tags, packing slips, print sets, offline scan handling and six editor round trips.
