@@ -1,5 +1,5 @@
 // Isolated browser. Only synthetic principals and local WSGI requests.
-import {chromium} from ".repos/app-document-studio/web/node_modules/playwright/index.mjs";
+import {chromium} from "./.repos/app-document-studio/web/node_modules/playwright/index.mjs";
 import {spawnSync} from "node:child_process";
 import assert from "node:assert/strict";
 import {mkdtempSync} from "node:fs";
