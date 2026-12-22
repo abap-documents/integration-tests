@@ -25,13 +25,14 @@ jobs:
       - run: python3 scans.py
       - run: python3 visual.py
       - run: python3 messages.py
-      - name: Verify the deployed editors on scheduled or manual runs
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+      - name: Verify the private review cycle in Chromium
         run: |
           npm ci --prefix .repos/app-document-studio/web
           .repos/app-document-studio/web/node_modules/.bin/playwright install --only-shell chromium
           node teamcheck.mjs
-          node hosted.mjs
+      - name: Verify the deployed editors after publication
+        if: github.event_name != 'pull_request'
+        run: node hosted.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: synthetic-order
