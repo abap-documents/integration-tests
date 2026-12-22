@@ -1,0 +1,82 @@
+{
+  "abap-business-documents": {
+    "tag": "v0.1.0",
+    "sha": "822fd75a30163aa2b64e53be8d34e352f3d839fa"
+  },
+  "abap-chart": {
+    "tag": "v0.5.0",
+    "sha": "e635606e3e493f63810d200a80b1438b027c3655"
+  },
+  "abap-docx": {
+    "tag": "v0.5.0",
+    "sha": "3aae39b6b9fbde52b5ffceb0ce6dedfe6195c9ff"
+  },
+  "abap-einvoice": {
+    "tag": "v0.5.0",
+    "sha": "b1ec7424f8645513ccf466810c497937ca870951"
+  },
+  "abap-html": {
+    "tag": "v0.2.0",
+    "sha": "2e10187999674c974e8904814159e3a6d1c6a146"
+  },
+  "abap-label": {
+    "tag": "v0.5.0",
+    "sha": "d714137f1e27e22dac378ecf352c50c429d4284b"
+  },
+  "abap-output": {
+    "tag": "v0.1.0",
+    "sha": "ddb305ee63d58e4ff12b997284d560fd06fbfcb4"
+  },
+  "abap-pdf": {
+    "tag": "v0.9.0",
+    "sha": "e4b918752381bdd4ea283829914822ae45dd4fc0"
+  },
+  "abap-sap-integration": {
+    "tag": "v0.1.0",
+    "sha": "ab13b8c254b63844e98ff7b7713509dae0db102a"
+  },
+  "abap-textblocks": {
+    "tag": "v0.2.0",
+    "sha": "62d99514c47fa28e5496b92fef76688f8eb5f4b4"
+  },
+  "app-chart-editor": {
+    "tag": "v0.2.0",
+    "sha": "6c43598bd178695ecb03f66b82680eebca47671d"
+  },
+  "app-document-studio": {
+    "tag": "v0.2.0",
+    "sha": "3c1ff6acf62f3bdbc0c43c237d53fcb0df277892"
+  },
+  "app-docx-template-editor": {
+    "tag": "v0.2.0",
+    "sha": "f708d07a106df720af985785e807aadebf61dd10"
+  },
+  "app-einvoice-viewer": {
+    "tag": "v0.2.0",
+    "sha": "108ac8a8b9e3baa6bcd80dbfec3548a731059e66"
+  },
+  "app-html-editor": {
+    "tag": "v0.2.0",
+    "sha": "017cb0c151ff98cc551a0a6cac18639c1132e48b"
+  },
+  "app-label-editor": {
+    "tag": "v0.2.0",
+    "sha": "ce0c023fac6872cd933426d23263d3d924e690bf"
+  },
+  "app-pdf-form-editor": {
+    "tag": "v0.1.2",
+    "sha": "7ac9d6c4c5af0737458d51699b6feae2d01dad66"
+  },
+  "app-textblock-editor": {
+    "tag": "v0.2.0",
+    "sha": "42ad01420a24fa732f85269dbec1bb1ed0d8dbb7"
+  },
+  "samples": {
+    "tag": "v0.1.0",
+    "sha": "82abdb1ae667ceb2e6df7bff4d8277554e875ceb"
+  },
+  "templates": {
+    "tag": "v0.2.0",
+    "sha": "9446c6682bbd2ca4fcec3bd428a6bcf59f079334"
+  }
+}
