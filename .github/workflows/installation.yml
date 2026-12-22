@@ -19,8 +19,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '22'
-      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils libreoffice-writer fonts-liberation librsvg2-bin zbar-tools python3-pil
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr libreoffice-writer fonts-liberation librsvg2-bin zbar-tools python3-pil
       - run: python3 check.py
+      - run: python3 dependencies.py
+      - run: python3 scans.py
       - run: python3 visual.py
       - run: python3 messages.py
       - name: Verify the deployed editors on scheduled or manual runs
@@ -28,6 +30,7 @@ jobs:
         run: |
           npm ci --prefix .repos/app-document-studio/web
           .repos/app-document-studio/web/node_modules/.bin/playwright install --only-shell chromium
+          node teamcheck.mjs
           node hosted.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

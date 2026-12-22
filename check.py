@@ -31,6 +31,15 @@ def checkout(entries):
 root=Path('.repos')
 pins=read('releases.json')
 checkout(pins)
+def verify_downport(pair):
+    name,item=pair
+    if name!='samples' and not name.startswith(('abap-', 'app-')):return
+    ref='refs/tags/'+item['tag']+'-702'
+    run('git','fetch','--quiet','--depth=2','https://github.com/abap-documents/'+name,ref,cwd=root/name)
+    commits=subprocess.check_output(['git','rev-list','--first-parent','-2','FETCH_HEAD'],cwd=root/name,text=True).splitlines()
+    assert commits[0]==item['downport'] and item['sha'] in commits,name
+with concurrent.futures.ThreadPoolExecutor(4) as pool:
+    list(pool.map(verify_downport,pins.items()))
 framework={}
 for name in pins:
     if name.startswith('app-'):
@@ -84,4 +93,15 @@ pdf=subprocess.check_output(['pdftotext',out/'order.pdf','-'],text=True)
 for document in (word,pdf,(out/'order.html').read_text()):
     assert 'DEMO-42' in document and 'Example AG' in document and '293.81' in document,document[:250]
 assert 'DEMO-42' in (out/'order.zpl').read_text()
+slip=subprocess.check_output(['pdftotext',out/'packing.pdf','-'],text=True)
+bundle=subprocess.check_output(['pdftotext',out/'print-set.pdf','-'],text=True)
+assert 'Packing slip' in slip and 'DEMO-42' in slip and '293.81' not in slip and '123.45' not in slip
+pages=bundle.rstrip().split('\f')
+assert len(pages)==2 and '293.81' in pages[0] and 'Packing slip' in pages[1]
+comparison=[]
+for old,new in zip(read('baseline.json'),read(out/'benchmark.json'),strict=True):
+    assert old['count']==new['count']
+    comparison.append(dict(lines=new['count'],baseline_ms=old['ms'],current_ms=new['ms'],
+        bytes_delta={k:v-old['sizes'][k] for k,v in new['sizes'].items()}))
+(out/'comparison.json').write_text(json.dumps(comparison,indent=2))
 print('All format checks passed.')

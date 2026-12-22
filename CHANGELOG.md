@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.0
+
+Check paired 702 tags, packing slips, print sets, offline scan handling and six editor round trips.
+
 ## 0.1.1
 
 Execute all 30 ABAP message examples against the pinned text library. Add an independent hosted browser test for six editor transfers.

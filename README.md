@@ -23,3 +23,17 @@ The scheduled workflow also proposes a review branch and attempts to open a pull
 Run `python3 messages.py` after `python3 check.py`. It wraps every published message snippet in an ABAP Unit method in a disposable test copy and checks each expected body line. This uses the transpiler and runtime from the combined installation.
 
 The scheduled and manual workflows also load the live site with Chromium. The script checks the installation selector, documentation, invoice total and transfer of a synthetic order number to six editors in the same tab. This step uses the currently deployed apps and requires internet access. It can fail independently of the pinned source installation. No project data is submitted to SAP.
+
+## 0.2.0
+
+Check paired 702 tags, packing slips, print sets, offline scan handling and six editor round trips.
+
+The synthetic-order artifact includes comparison.json. Its baseline comes from [run 51081769046](https://github.com/abap-documents/integration-tests/actions/runs/51081769046). Compare file sizes by format. Runner noise and cold starts affect timing. No timing threshold is applied.
+
+Run python3 scans.py after check.py with Tesseract installed. The scan step records candidates for review, checks the row parser with a known line and rejects malformed and oversized input. It does not certify OCR accuracy. Hosted editor checks also confirm the snapshot label, nonempty content and project ID on return.
+
+## Align consumers
+
+The release manifest is the source of the combined installation. After checkout, run `python3 dependencies.py`. It compares format dependency pins in package-local upstream and 702 files with the corresponding release commits. The workflow saves a summary and one unified patch per affected consumer in the synthetic-order artifact. Inspect each patch, run `git apply --check` against that consumer at the listed revision and apply it on a review branch. Check documentation and run the consumer's tests before publication. External framework revisions have their own compatibility checks. The workflow has no cross-repository write access.
+
+The scheduled and manual browser job runs teamcheck.mjs before the public-site checks. It routes the private UI to a temporary SQLite database through the local WSGI handler with three simulated users. The author submits a draft, a separate reviewer approves and a reader loads the approved version with editing disabled. No private server or login is contacted.
