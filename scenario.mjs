@@ -15,7 +15,7 @@ for(const count of [1,10,30]){
    d.t_line.append(r);
  }
  const start=performance.now();
- const f=(await classes.ZABAPDOC_CL_ADOC_BUSINESS.render({invoice})).get();
+ const files=await classes.ZABAPDOC_CL_ADOC_BUSINESS.render({invoice}),f=files.get();
  const ms=performance.now()-start;
  const parsed=(await classes.ZABAPDOC_CL_ADOC_EINV.read({xml:f.xml})).get();
  assert.equal(parsed.t_line.array().length,count);
@@ -25,6 +25,13 @@ for(const count of [1,10,30]){
    assert.ok(data.length>30);
    sizes[k]=data.length;
    if(count===1)fs.writeFileSync("results/order."+(k==="word"?"docx":k),data);
+ }
+ if(count===1){
+   const api=classes.ZABAPDOC_CL_ADOC_BUSINESS;
+   const slip=await api.packing_slip({invoice:f.invoice});
+   const bundle=await api.print_set({files});
+   fs.writeFileSync("results/packing.pdf",Buffer.from(slip.get(),"hex"));
+   fs.writeFileSync("results/print-set.pdf",Buffer.from(bundle.get(),"hex"));
  }
  timings.push({count,ms,sizes});
 }

@@ -9,7 +9,7 @@ try{
  await home.selectOption('#task','full',{timeout:15000});
  await home.selectOption('#target','-702');
  assert.equal(await home.locator('#packages a').count(),9);
- assert.match(await home.locator('#packages').innerText(),/v0.1.0-702/);
+ assert.match(await home.locator('#packages').innerText(),new RegExp(JSON.parse((await import('node:fs')).readFileSync('releases.json'))['abap-output'].tag.replaceAll('.', '[.]')+'-702'));
  await home.fill('#search','Word');
  assert.ok(await home.locator('section[aria-labelledby="tools"] li:visible').count()>=1);
  console.log('installer OK');
@@ -36,7 +36,13 @@ try{
    await page.getByRole('button',{name:label,exact:true}).click();
    await page.waitForURL(/app-(?!document-studio)/,{timeout:15000,waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>[document.body?.innerText,...Array.from(document.querySelectorAll('input,textarea'),x=>x.value)].join(' ').includes('BRIDGE123'),null,{timeout:75000});
-   console.log(label,'verified',page.url().split('?')[0]);
+   await page.getByText('Return snapshot to Studio',{exact:true}).click();
+   await page.waitForURL(/app-document-studio\/projects/);
+   await page.locator('#snapshots option').first().waitFor({state:'attached'});
+   assert.equal(await page.inputValue('#number'),'BRIDGE123');
+   assert.equal(await page.locator('#snapshots option:checked').innerText(),label);
+   assert.ok(Object.keys(JSON.parse(await page.locator('#detail').textContent())).length);
+   console.log(label,'verified' ,page.url().split('?')[0]);
   }catch(e){console.log(label,'FAIL',e.message.slice(0,180),await page.locator('body').innerText({timeout:2000}).then(s=>s.slice(0,220)).catch(()=>''));process.exitCode=1}
   finally{await page.close()}
  }));
