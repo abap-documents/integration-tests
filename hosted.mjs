@@ -42,7 +42,7 @@ try{
    if(label==='Invoice'){
     await page.click('#generate');
     await page.waitForSelector('#files a');
-    assert.match(await page.frameLocator('iframe').locator('body').innerText(),/293.81/);
+    assert.match(await page.frameLocator('iframe[title="Generated order"]').locator('body').innerText(),/293.81/);
    }
    await page.getByRole('button',{name:label,exact:true}).click();
    await page.waitForURL(/app-(?!document-studio)/,{timeout:15000,waitUntil:'domcontentloaded'});
