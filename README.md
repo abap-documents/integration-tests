@@ -17,3 +17,9 @@ Scheduled and manually triggered runs generate a candidate release manifest. Rev
 On Ubuntu install the packages listed in the workflow and run `python3 visual.py` after the installation check. It renders a synthetic confirmation with LibreOffice, checks both generated previews for visible content and compares downsampled reference reports against PNG fixtures. The mean RGB difference threshold of 32/255 catches large changes. Review small typography and layout changes manually. The SSCC fixtures are decoded at three resolutions with ZBar. This only tests digital previews.
 
 The scheduled workflow also proposes a review branch and attempts to open a pull request when revisions change. If organization settings prevent automatic PR creation, the workflow summary links to the comparison. Run Combined installation manually against the candidate branch before review. No automatic merge is enabled.
+
+## Correspondence and editor transfers
+
+Run `python3 messages.py` after `python3 check.py`. It wraps every published message snippet in an ABAP Unit method in a disposable test copy and checks each expected body line. This uses the transpiler and runtime from the combined installation.
+
+The scheduled and manual workflows also load the live site with Chromium. The script checks the installation selector, documentation, invoice total and transfer of a synthetic order number to six editors in the same tab. This step uses the currently deployed apps and requires internet access. It can fail independently of the pinned source installation. No project data is submitted to SAP.
