@@ -37,3 +37,11 @@ Run python3 scans.py after check.py with Tesseract installed. The scan step reco
 The release manifest is the source of the combined installation. After checkout, run `python3 dependencies.py`. It compares format dependency pins in package-local upstream and 702 files with the corresponding release commits. The workflow saves a summary and one unified patch per affected consumer in the synthetic-order artifact. Inspect each patch, run `git apply --check` against that consumer at the listed revision and apply it on a review branch. Check documentation and run the consumer's tests before publication. External framework revisions have their own compatibility checks. The workflow has no cross-repository write access.
 
 Every installation runs teamcheck.mjs. Pushes to main, scheduled and manual runs also exercise the deployed editors. It routes the private UI to a temporary SQLite database through the local WSGI handler with three simulated users. The author submits a draft, a separate reviewer approves and a reader loads the approved version with editing disabled. No private server or login is contacted.
+
+## 0.3.0
+
+Check public declarations, price calculations up to 10,000 rows, six-format output through 100 rows and 25 additional visual references.
+
+Open results/report.html after the workflow for charts and links to the visual differences. The workflow runs contracts.py after checkout. Inspect api.diff against the previous release, document any incompatible changes and run python3 contracts.py --record only after review. The normalized declarations are a conservative textual check. Formatting or additions may require review. The check cannot prove semantic compatibility.
+
+performance.mjs discards one warmup, measures seven full renderings at each size up to 100 lines and three calculation runs for 1,000 and 10,000 lines. performance.json reports median, nearest-rank p95, sampled process RSS and file sizes. The separate scenario.mjs benchmark retains the single-run series for historical context. No automatic SAP performance claim or timing threshold applies. format_matrix.py parses actual output, checks order identity in ZPL, reads SVG, checks line counts and compares totals in XML, PDF, DOCX and HTML. Visual differences cover the German packs and static reports. Human review is required for subtle layout changes.
