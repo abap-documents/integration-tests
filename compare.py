@@ -46,22 +46,30 @@ def compare(xml,pdf,doc,parser):
     check('HTML cells',len(lines)*2,len(parser.cells))
     for ext,text in [('PDF',pdf),('Word',doc),('HTML',' '.join(parser.text))]:
         text=norm(text)
-        for key,v in [('buyer',buyer),('number',number),('total',total+' '+currency)]:
-            check(ext+' '+key,norm(v),norm(v) if norm(v) in text else 'missing / fehlt')
+        identity=norm(number+' / '+buyer)
+        check(ext+' identity',True,bool(re.search(r'(?<!\S)'+re.escape(identity)+r'(?!\S)',text)))
+        totals=re.findall(r'(?<!\S)Amount due (\S+ \S+)',text)
+        check(ext+' total',[total+' '+currency],totals)
         if ext=='HTML':continue
+        rows=re.findall(r'(?<!\S)x (\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?) ([A-Z]{3})(?!\S)',text)
+        check(ext+' row count',len(expected),len(rows))
         pos=0
         for line,name,qty,amount in expected:
-            pattern=r'(?<!\S)'+re.escape(line+' '+name)+r' x ([0-9.]+) '+re.escape(amount)+r'(?!\S)'
+            pattern=r'(?<!\S)'+re.escape(line+' '+name)+r' x (\d+(?:\.\d+)?) '+re.escape(amount)+r'(?!\S)'
             m=re.compile(pattern).search(text,pos)
-            if not m:check(ext+' '+line,name+' / '+amount,'missing or changed / fehlt oder verändert')
-            else:
-                check(ext+' quantity '+line,qty,Decimal(m[1]));pos=m.end()
+            if not m:
+                check(ext+' '+line,name+' / '+amount,'missing or changed')
+                break
+            if pos and text[pos:m.start()].strip():
+                check(ext+' before '+line,'',text[pos:m.start()].strip())
+            check(ext+' quantity '+line,qty,Decimal(m[1]))
+            pos=m.end()
     return errors
 
 def report(prefix):
     errors=compare(*read(prefix))
     prefix.with_suffix('.diff.json').write_text(json.dumps(errors,indent=2))
-    prefix.with_suffix('.diff.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Comparison</title><h1>Comparison / Vergleich</h1><p>'+str(len(errors))+' differences / Abweichungen</p><pre>'+html.escape(json.dumps(errors,indent=2,ensure_ascii=False))+'</pre></html>')
+    prefix.with_suffix('.diff.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Comparison</title><h1>Comparison</h1><p>'+str(len(errors))+' differences</p><pre>'+html.escape(json.dumps(errors,indent=2,ensure_ascii=False))+'</pre></html>')
     return errors
 
 if __name__=='__main__':
