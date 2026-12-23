@@ -5,9 +5,9 @@
     "downport": "f5c954092268b8228a4ae5d361121f4ac227be79"
   },
   "abap-business-documents": {
-    "tag": "v0.4.0",
-    "sha": "0a1064d437c2edd00fe48b71890da745a35d6812",
-    "downport": "9bd140c62f77e65bbcfa1e88f1c3b94fb4611baf"
+    "tag": "v0.5.0",
+    "sha": "439d5f12dace025e6cb13b611b52b5b7a6d5f622",
+    "downport": "e9e59acfbf7a35908e812e69eff2d5db19103038"
   },
   "abap-chart": {
     "tag": "v0.6.0",
@@ -70,34 +70,34 @@
     "downport": "6103fc4946823efd54cb1c9309f36549e8329b6b"
   },
   "app-chart-editor": {
-    "tag": "v0.4.0",
-    "sha": "f1f30a4c0a052e194e4cf3354e8d64b3ebb7b47a",
-    "downport": "229b0d53527c010d14746e2f1b29f9c7d3f32338"
+    "tag": "v0.5.0",
+    "sha": "c082b872b08131b50a7b7a61aa71050edf7b645a",
+    "downport": "81f09f59ad0f6f4a0623f7b028368ce8f533f221"
   },
   "app-document-studio": {
-    "tag": "v0.5.0",
-    "sha": "f51514f4106fd64aee0d697a5ac666aba7c31f23",
-    "downport": "391860d717cc5a57c339ca2e49dc5dd089283907"
+    "tag": "v0.6.1",
+    "sha": "7e206da4706d4b028344c232d5e4750bb99432e7",
+    "downport": "108228e9f7adae803141bec17095c9906f83d870"
   },
   "app-docx-template-editor": {
-    "tag": "v0.4.0",
-    "sha": "c37116b555d6803dbf8380d337348d56459377e0",
-    "downport": "c71f8c587405b3f5aa1f218dac859a86ae989e21"
+    "tag": "v0.5.0",
+    "sha": "f797a5cf287acb0b2298fd99b70287a7d18c84c3",
+    "downport": "8e99d82b168313467695e2fc7432ec0c019632ca"
   },
   "app-einvoice-viewer": {
-    "tag": "v0.4.0",
-    "sha": "8b7c5ca69a67f6b4c987ce7629118461768c20d9",
-    "downport": "f48dfec63388e24c8e9498ebc6282e85a957d2d9"
+    "tag": "v0.5.0",
+    "sha": "02e6aa294a80ca73b1bec31fb700680549b1dff6",
+    "downport": "dc8f857ab491168fbb42a97e0809ac05d9f6fb5c"
   },
   "app-html-editor": {
-    "tag": "v0.4.0",
-    "sha": "5bdb6af868e78e30c0bcde712133d2397ee604f7",
-    "downport": "b580f9c0f835009fed98d65e0076d5df94f1bf01"
+    "tag": "v0.5.0",
+    "sha": "758a1929fad9eb801dae71662bb15474351b9e96",
+    "downport": "679f586602e9deb495d0dde11ef0a446e4c70868"
   },
   "app-label-editor": {
-    "tag": "v0.4.0",
-    "sha": "2fed594c035d477faac0b0f5b35d6f8e34dabe14",
-    "downport": "9d438b27b5dcdca00db14b03232267652eb37c8d"
+    "tag": "v0.5.0",
+    "sha": "83347486c2b577341ae4d68f4fc79bb7a2742c13",
+    "downport": "99debbe8dbdccd73ec963c2990a6d209c59bdb65"
   },
   "app-pdf-form-editor": {
     "tag": "v0.2.0",
@@ -105,9 +105,9 @@
     "downport": "d40ce4acc3268a3e7879f59f8c0d9242a94e2095"
   },
   "app-textblock-editor": {
-    "tag": "v0.4.0",
-    "sha": "f76fe064aae73f81b4b1cd65f01a29cb0eab28d4",
-    "downport": "936fc609512ff6fbe0dcffacd66ff2613e0a69a4"
+    "tag": "v0.5.0",
+    "sha": "80ee9e518a98dc9c6a11122c030f3c50ef475013",
+    "downport": "66a648261dd5b24c966141d8407746a2f1a506a7"
   },
   "samples": {
     "tag": "v0.2.0",

@@ -21,6 +21,7 @@ jobs:
           node-version: '22'
       - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr libreoffice-writer fonts-liberation librsvg2-bin zbar-tools python3-pil
       - run: python3 check.py
+      - run: python3 test_docdiff.py
       - run: python3 contracts.py
       - run: python3 dependencies.py
       - run: node cases.mjs
@@ -39,7 +40,7 @@ jobs:
           node teamcheck.mjs
       - name: Verify the deployed editors after publication
         if: github.event_name != 'pull_request'
-        run: node hosted.mjs && node process.mjs
+        run: node hosted.mjs && node process.mjs && node native.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: synthetic-order

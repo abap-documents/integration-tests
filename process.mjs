@@ -22,6 +22,9 @@ try{
  await p.fill('#number','REVIEW42');
  await p.fill('[aria-label="Discount / unit 1"]','5');
  const z=await bundle();
+ const proof=unzipSync(z['proof.docx'])['word/media/0.jpg'];
+ assert(Buffer.from(z['proof.pdf']).includes(proof));
+ assert(strFromU8(z['proof.html']).includes(Buffer.from(proof).toString('base64')));
  const doc=strFromU8(unzipSync(z['letter.docx'])['word/document.xml']);
  assert(doc.includes('Testwerk 42')&&doc.includes('REVIEW42')&&!doc.includes('{REF}'));
  assert(strFromU8(z['REVIEW42.html']).includes('Quotation total'));
