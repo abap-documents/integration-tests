@@ -32,6 +32,14 @@ if __name__=='__main__':
             if current.get(key)!=expected.get(key):
                 changes.extend(difflib.unified_diff(expected.get(key,'').splitlines(),current.get(key,'').splitlines(),key,key,lineterm=''))
         if changes:
+            risks={}
+            for key in set(current)|set(expected):
+                before=set(expected.get(key,'').splitlines())
+                after=set(current.get(key,'').splitlines())
+                if before!=after:
+                    risks[key]='review removal or signature change' if before-after else 'additive'
+            Path('api-risk.json').write_text(json.dumps(risks,indent=2,sort_keys=True))
+            print(risks)
             Path('api.diff').write_text('\n'.join(changes))
             print('\n'.join(changes[:70]))
             raise SystemExit('Review API changes, document migration and refresh api.json intentionally')

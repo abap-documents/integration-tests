@@ -40,6 +40,7 @@ try{
    await page.fill('#buyer','Bridge Ltd');
    await page.fill('#rows','Pump;2;123.45');
    if(label==='Invoice'){
+    await page.selectOption('#kind','INVOICE');
     await page.click('#generate');
     await page.waitForSelector('#files a');
     assert.match(await page.frameLocator('iframe[title="Generated order"]').locator('body').innerText(),/293.81/);
