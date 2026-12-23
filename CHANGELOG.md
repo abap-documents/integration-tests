@@ -1,5 +1,9 @@
 # Changes
 
+## 0.7.0
+
+Check 30 components, enforce runtime budgets, compare regional page baselines and exercise designer, archive, retry, receipt and split billing in Chromium.
+
 ## 0.6.0
 
 Publish the 2027.3 preview with exact row and payable checks, English gallery checks, archive and comparison coverage.

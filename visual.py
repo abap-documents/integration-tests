@@ -58,6 +58,14 @@ for count,reference in baseline.items():
     pages=sorted(out.glob(prefix.name+'-[0-9]*.png'))
     assert len(pages)==len(reference),(count,len(pages))
     for page,expected in zip(pages,reference):
+        ref=Image.open(Path('visual-baselines')/page.name).convert('L')
+        sample=Image.open(page).convert('L').resize(ref.size)
+        delta=ImageChops.difference(sample,ref)
+        # Compare small regions as well as mean ink density. Thresholds allow rasterizer noise.
+        assert ImageStat.Stat(delta).mean[0]<6,(page,'global difference')
+        for x in range(0,ref.width,32):
+            for y in range(0,ref.height,32):
+                assert ImageStat.Stat(delta.crop((x,y,x+32,y+32))).mean[0]<35,(page,x,y)
         pixels=list(Image.open(page).convert('L').resize((16,24)).getdata())
         error=sum(abs(a-b) for a,b in zip(pixels,expected))/sum(255-b for b in expected)
         assert error<0.45,(page,error)

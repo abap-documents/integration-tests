@@ -23,4 +23,4 @@ subprocess.run(['libreoffice','--headless','--convert-to','pdf','--outdir','resu
 assert Path('results/lines-100.diff.pdf').read_bytes().startswith(b'%PDF')
 for x in json.loads(Path('results/performance.json').read_text()):
     budget={1:300,10:400,30:600,100:1300,1000:30000,10000:3000}[x['count']]
-    if x['median_ms']>budget:print('::warning::Median exceeds',budget,'ms',x)
+    if x['median_ms']>budget:raise AssertionError(('Median exceeds',budget,'ms',x))
