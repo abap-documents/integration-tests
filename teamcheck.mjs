@@ -30,6 +30,7 @@ await context.route('**/*',async r=>{
   console.log(user,req.method(),status);
   return r.fulfill({status,body,contentType:"application/json"});
  }
+ if(name==='forms.mjs')return r.fulfill({path:'.repos/templates/forms.mjs',contentType:'text/javascript'});
  if(name==='profile.js')return r.fulfill({path:'.repos/app-branding-editor/web/profile.mjs',contentType:'text/javascript'});
  if(name==='archive.js')return r.fulfill({path:'.repos/app-document-studio/web/node_modules/fflate/esm/browser.js',contentType:'text/javascript'});
  if(name==='catalog.json')return r.fulfill({path:'.repos/templates/messages/catalog.json'});

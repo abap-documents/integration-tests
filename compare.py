@@ -1,0 +1,69 @@
+"""Compare trusted Studio summaries with their CII invoice. Requires Poppler."""
+import html,json,re,subprocess,sys,zipfile
+from decimal import Decimal
+from pathlib import Path
+from xml.etree import ElementTree as ET
+from html.parser import HTMLParser
+
+class Rows(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.cells=[]; self.text=[]; self.active=False
+    def handle_starttag(self,tag,attrs):
+        if tag in ('td','th'):
+            self.active=True;self.cells.append('')
+    def handle_endtag(self,tag):
+        if tag in ('td','th'): self.active=False
+    def handle_data(self,data):
+        if self.active:self.cells[-1]+=data
+        self.text.append(data)
+
+def read(prefix):
+    xml=ET.parse(prefix.with_suffix('.xml'))
+    with zipfile.ZipFile(prefix.with_suffix('.docx')) as word:
+        doc=' '.join(ET.fromstring(word.read('word/document.xml')).itertext())
+    pdf=subprocess.check_output(['pdftotext','-layout',prefix.with_suffix('.pdf'),'-'],text=True,timeout=60)
+    parser=Rows();parser.feed(prefix.with_suffix('.html').read_text())
+    return xml,pdf,doc,parser
+
+def compare(xml,pdf,doc,parser):
+    errors=[]
+    def check(field,a,b):
+        if a!=b:errors.append(dict(field=field,expected=str(a),actual=str(b)))
+    currency=xml.findtext('.//{*}InvoiceCurrencyCode')
+    lines=xml.findall('.//{*}IncludedSupplyChainTradeLineItem')
+    number=xml.findtext('.//{*}ExchangedDocument/{*}ID')
+    buyer=xml.findtext('.//{*}BuyerTradeParty/{*}Name')
+    total=xml.findtext('.//{*}DuePayableAmount')
+    def norm(s):return ' '.join(s.split())
+    expected=[]
+    for i,line in enumerate(lines):
+        name=line.findtext('.//{*}SpecifiedTradeProduct/{*}Name')
+        amount=line.findtext('.//{*}LineTotalAmount')+' '+currency
+        qty=Decimal(line.findtext('.//{*}BilledQuantity'))
+        expected.append((line.findtext('.//{*}LineID'),norm(name),qty,amount))
+        check('HTML '+str(i+1),[name,amount],parser.cells[i*2:i*2+2])
+    check('HTML cells',len(lines)*2,len(parser.cells))
+    for ext,text in [('PDF',pdf),('Word',doc),('HTML',' '.join(parser.text))]:
+        text=norm(text)
+        for key,v in [('buyer',buyer),('number',number),('total',total+' '+currency)]:
+            check(ext+' '+key,norm(v),norm(v) if norm(v) in text else 'missing / fehlt')
+        if ext=='HTML':continue
+        pos=0
+        for line,name,qty,amount in expected:
+            pattern=r'(?<!\S)'+re.escape(line+' '+name)+r' x ([0-9.]+) '+re.escape(amount)+r'(?!\S)'
+            m=re.compile(pattern).search(text,pos)
+            if not m:check(ext+' '+line,name+' / '+amount,'missing or changed / fehlt oder verändert')
+            else:
+                check(ext+' quantity '+line,qty,Decimal(m[1]));pos=m.end()
+    return errors
+
+def report(prefix):
+    errors=compare(*read(prefix))
+    prefix.with_suffix('.diff.json').write_text(json.dumps(errors,indent=2))
+    prefix.with_suffix('.diff.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Comparison</title><h1>Comparison / Vergleich</h1><p>'+str(len(errors))+' differences / Abweichungen</p><pre>'+html.escape(json.dumps(errors,indent=2,ensure_ascii=False))+'</pre></html>')
+    return errors
+
+if __name__=='__main__':
+    errors=report(Path(sys.argv[1]))
+    if errors:sys.exit(str(errors[:4]))

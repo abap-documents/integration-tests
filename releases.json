@@ -5,9 +5,9 @@
     "downport": "f5c954092268b8228a4ae5d361121f4ac227be79"
   },
   "abap-business-documents": {
-    "tag": "v0.3.0",
-    "sha": "f688768bd11477ca07a3d82f5c92974bed4bd2dc",
-    "downport": "064cb8a81d9947e49009f7b1dee10b98b2da2707"
+    "tag": "v0.4.0",
+    "sha": "0a1064d437c2edd00fe48b71890da745a35d6812",
+    "downport": "9bd140c62f77e65bbcfa1e88f1c3b94fb4611baf"
   },
   "abap-chart": {
     "tag": "v0.6.0",
@@ -75,9 +75,9 @@
     "downport": "229b0d53527c010d14746e2f1b29f9c7d3f32338"
   },
   "app-document-studio": {
-    "tag": "v0.4.1",
-    "sha": "2d7d5a080cd7a4b497d19c67051f2f80a75f1677",
-    "downport": "d1523c4ca1b743d9316406f0dbcd5134002bd8e7"
+    "tag": "v0.5.0",
+    "sha": "f51514f4106fd64aee0d697a5ac666aba7c31f23",
+    "downport": "391860d717cc5a57c339ca2e49dc5dd089283907"
   },
   "app-docx-template-editor": {
     "tag": "v0.4.0",
@@ -115,7 +115,7 @@
     "downport": "b3058ba6533d282cdad883b6740b18ea2dcd4934"
   },
   "templates": {
-    "tag": "v0.4.0",
-    "sha": "e097fcf684f552c8c6f0fd0647fabb2a38579389"
+    "tag": "v0.5.0",
+    "sha": "914d10a079f8779a86f24622fb53513c8df1a46e"
   }
 }

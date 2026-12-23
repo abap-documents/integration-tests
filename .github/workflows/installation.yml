@@ -26,6 +26,7 @@ jobs:
       - run: node cases.mjs
       - run: node performance.mjs
       - run: python3 format_matrix.py
+      - run: python3 quality.py
       - run: python3 -m unittest discover -s .repos/abap-output/worker
       - run: python3 scans.py
       - run: python3 visual.py
@@ -38,7 +39,7 @@ jobs:
           node teamcheck.mjs
       - name: Verify the deployed editors after publication
         if: github.event_name != 'pull_request'
-        run: node hosted.mjs
+        run: node hosted.mjs && node process.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: synthetic-order

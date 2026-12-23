@@ -1,5 +1,9 @@
 # Changes
 
+## 0.4.0
+
+ABAP Documents platform 2027.1 preview. Pin 24 packages, exercise order successors and altered downloads, reconcile line items across PDF, Word, HTML and invoice XML, and render up to 1,000 positions. See PLATFORM.md for installation and limitations.
+
 ## 0.3.0
 
 Check public declarations, price calculations up to 10,000 rows, six-format output through 100 rows and 25 additional visual references.

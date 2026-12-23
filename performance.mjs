@@ -12,7 +12,7 @@ for(const count of [1,10,30,100,1000,10000]){
    v.name.set('Pumpe '+i);v.id.set(String(i));v.quantity.set(1.5);v.net_price.set(10);v.vat_rate.set(i%2?7:19);
    d.t_line.append(line);
  }
- const mode=count>100?'calculate':'render';
+ const mode=count>1000?'calculate':'render';
  const samples=[],measurements={};
  let peak=0;
  for(let r=0;r<(count>100?4:8);r++){

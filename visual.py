@@ -49,3 +49,28 @@ for item in packs:
     assert distance<12,(item['id'],distance)
     distances[item['id']]=distance
 (out/'visual.json').write_text(json.dumps(distances,indent=2))
+
+# Compare ink distribution on every page, allowing rasterizer differences.
+baseline=json.loads(Path('page-baseline.json').read_text())
+for count,reference in baseline.items():
+    prefix=out/('lines-'+count)
+    run(['pdftoppm','-scale-to','1263','-png',prefix.with_suffix('.pdf'),prefix],check=True,timeout=60)
+    pages=sorted(out.glob(prefix.name+'-[0-9]*.png'))
+    assert len(pages)==len(reference),(count,len(pages))
+    for page,expected in zip(pages,reference):
+        pixels=list(Image.open(page).convert('L').resize((16,24)).getdata())
+        error=sum(abs(a-b) for a,b in zip(pixels,expected))/sum(255-b for b in expected)
+        assert error<0.45,(page,error)
+
+# Render the generated DOCX, then check every page and the complete row count.
+run(['libreoffice','--headless','--convert-to','pdf','--outdir',word,out/'lines-1000.docx'],check=True,timeout=90)
+converted=word/'lines-1000.pdf'
+text=check_output(['pdftotext',converted,'-'],text=True)
+assert text.count('Pumpe ')==1000
+pages=text.rstrip().split('\f')
+assert all(page.strip() for page in pages)
+run(['pdftoppm','-scale-to','480','-png',converted,word/'page'],check=True,timeout=90)
+images=sorted(word.glob('page-*.png'))
+assert len(images)==len(pages)
+for image in images:
+    assert ImageStat.Stat(Image.open(image).convert('L')).stddev[0]>1,image
