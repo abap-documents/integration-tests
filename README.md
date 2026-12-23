@@ -57,3 +57,13 @@ Use [the upgrade guide and readiness matrix](PLATFORM.md). The full renderer now
 [Deutsche Anleitung für die lokale Belegprüfung](PRUEFUNG.md)
 
 The hosted native.mjs test opens all six editors in sequence, requests a rendered file and checks the actual bytes inside the resulting project ZIP. For offline verification use STUDIO with a local root URL ending in a slash. In this mode the browser blocks requests outside that origin.
+
+## Source SDK
+
+After check.py and contracts.py, run `python3 sdk.py` to collect the pinned ABAP sources, licenses, release matrix, comparison scripts and public signatures. The release includes the ZIP separately. The SDK is for source review. Use the individual tagged repositories with abapGit for installation. Browser bundles, framework dependencies, templates and 7.02 sources are separate downloads.
+
+## Migration checks
+
+- Keep an old JSON project, import it in Studio and compare seller, buyer, currency, dates, lines and totals after regeneration. Attach originals before saving a ZIP.
+- Verify that buyer order, sales order and shipment IDs are distinct. A generic predecessor reference alone no longer sets the purchase order. Follow scripts/roundtrip.mjs in Studio for the billing and rounding checks.
+- Use archive_flow.py for approved local output, and quality.py for amounts, line edits and inserted rows. These scripts use fixtures produced by the combined workflow.

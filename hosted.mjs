@@ -6,10 +6,16 @@ const context=await browser.newContext({viewport:{width:1600,height:1000}});
 const home=await context.newPage();
 try{
  await home.goto(url);
+ assert.equal(await home.locator('html').getAttribute('lang'),'en');
+ assert.doesNotMatch(await home.locator('body').innerText(),/Deutsche Anleitung|Alle Kapitel auf Deutsch|Auftragsbestätigung/);
+ assert.equal(await home.locator('#packs h3').first().innerText(),'Quotation');
+ await home.selectOption('#packLanguage','de');
+ assert.equal(await home.locator('#packs h3').first().innerText(),'Angebot');
+ await home.selectOption('#packLanguage','en');
  await home.selectOption('#task','full',{timeout:15000});
  await home.selectOption('#target','-702');
  const manifest=JSON.parse((await import('node:fs')).readFileSync('releases.json'));
- assert.equal(await home.locator('#packages a').count(),12);
+ assert.equal(await home.locator('#packages a').count(),14);
  for(const [repo,entry] of Object.entries(manifest)){
    if(repo.startsWith('abap-')&&repo!=='abap-textblocks')assert.ok((await home.locator('#packages').innerText()).includes(repo+' '+entry.tag+'-702'),repo);
  }
@@ -20,6 +26,12 @@ try{
  assert.equal(await home.locator('#packs article').count(),4);
  await home.selectOption('#design','Modern');
  assert.equal(await home.locator('#packs article').count(),1);
+ await home.goto(url+'app-document-compare/');
+ await home.fill('article:first-child textarea','Amount due 16.05 EUR');
+ await home.fill('article:last-child textarea','Amount due 116.05 EUR');
+ await home.click('#go');
+ await home.waitForSelector('tr[data-changed]');
+ assert.match(await home.locator('tbody').innerText(),/Amount due.*Changed/);
  await home.goto(url+'app-branding-editor/');
  await home.selectOption('#name','Industrial');
  assert.equal(await home.inputValue('#primary'),'#303947');

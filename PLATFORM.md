@@ -1,8 +1,16 @@
-# ABAP Documents 2027.2 preview
+# ABAP Documents 2027.3 preview
 
 This release combines the source pins in [releases.json](releases.json). Use [the installer](https://abap-documents.github.io/#install) for the installation order. Keep the chosen source family consistent. Copy your existing version list, export Studio projects and keep old templates before upgrading. In a separate checkout compare outputs using the same inputs. Restore the entire previous set and the original project files if values drift.
 
-## Changes
+## Upgrade to 2027.3
+
+- Business documents 0.6 separates buyer_order, sales_order, shipment and preceding from the immediate reference. Migrate calls that previously relied on reference being the buyer order. Verify the generated XML against the original chain.
+- Studio 0.7 freezes unit prices by default for partial deliveries. To preserve earlier tier behavior choose recalculation. Import a legacy JSON file first, then save an updated ZIP. JSON alone omits binary attachments.
+- Use the editable native summary alongside the image proof. Check page breaks and Western font coverage before switching renderers.
+- Test approval against the precise archived version. Output 0.4 accepts up to 64 MB and 64 entries for preview. Keep old packages during migration.
+- Use the English gallery by default. Existing German templates keep their paths. The optional German edition is machine translated.
+
+## Earlier changes
 
 - Business documents 0.5 adds quantity reconciliation, volume pricing and outstanding balances. Preserve posted lines and units when integrating the new helpers.
 - The six editors at 0.5 can send the last rendered file back to Studio 0.6.1. Use Preview first. Export the ZIP before navigating away.
@@ -23,21 +31,24 @@ These are source and browser checks. Each entry remains in the 0.x series. Revie
 | Component | Source | Standard 7.02 | Before 1.0 |
 | --- | --- | --- | --- |
 | abap-branding | [v0.1.0](https://github.com/abap-documents/abap-branding/tree/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-branding/tree/v0.1.0-702) | Fonts and logo parity |
-| abap-business-documents | [v0.5.0](https://github.com/abap-documents/abap-business-documents/tree/v0.5.0) | [v0.5.0-702](https://github.com/abap-documents/abap-business-documents/tree/v0.5.0-702) | Partial settlement and pricing policy |
+| abap-business-documents | [v0.6.0](https://github.com/abap-documents/abap-business-documents/tree/v0.6.0) | [v0.6.0-702](https://github.com/abap-documents/abap-business-documents/tree/v0.6.0-702) | Partial settlement and pricing policy |
 | abap-chart | [v0.6.0](https://github.com/abap-documents/abap-chart/tree/v0.6.0) | [v0.6.0-702](https://github.com/abap-documents/abap-chart/tree/v0.6.0-702) | Large chart readability |
+| abap-document-archive | [v0.1.0](https://github.com/abap-documents/abap-document-archive/tree/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-document-archive/tree/v0.1.0-702) | Authorization and retention policy |
 | abap-document-checks | [v0.1.0](https://github.com/abap-documents/abap-document-checks/tree/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-document-checks/tree/v0.1.0-702) | Independent field extraction |
 | abap-docx | [v0.6.0](https://github.com/abap-documents/abap-docx/tree/v0.6.0) | [v0.6.0-702](https://github.com/abap-documents/abap-docx/tree/v0.6.0-702) | Word compatibility and nested content |
 | abap-einvoice | [v0.6.0](https://github.com/abap-documents/abap-einvoice/tree/v0.6.0) | [v0.6.0-702](https://github.com/abap-documents/abap-einvoice/tree/v0.6.0-702) | Jurisdiction and validator updates |
 | abap-html | [v0.3.0](https://github.com/abap-documents/abap-html/tree/v0.3.0) | [v0.3.0-702](https://github.com/abap-documents/abap-html/tree/v0.3.0-702) | Mail client rendering |
 | abap-label | [v0.6.0](https://github.com/abap-documents/abap-label/tree/v0.6.0) | [v0.6.0-702](https://github.com/abap-documents/abap-label/tree/v0.6.0-702) | Physical barcode and printer profiles |
-| abap-output | [v0.3.0](https://github.com/abap-documents/abap-output/tree/v0.3.0) | [v0.3.0-702](https://github.com/abap-documents/abap-output/tree/v0.3.0-702) | Delivery receipts and recovery |
+| abap-layout | [v0.1.0](https://github.com/abap-documents/abap-layout/tree/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-layout/tree/v0.1.0-702) | Unicode coverage and page breaks |
+| abap-output | [v0.4.0](https://github.com/abap-documents/abap-output/tree/v0.4.0) | [v0.4.0-702](https://github.com/abap-documents/abap-output/tree/v0.4.0-702) | Delivery receipts and recovery |
 | abap-pdf | [v0.10.0](https://github.com/abap-documents/abap-pdf/tree/v0.10.0) | [v0.10.0-702](https://github.com/abap-documents/abap-pdf/tree/v0.10.0-702) | Pagination and accessibility |
 | abap-sap-integration | [v0.2.1](https://github.com/abap-documents/abap-sap-integration/tree/v0.2.1) | [v0.2.1-702](https://github.com/abap-documents/abap-sap-integration/tree/v0.2.1-702) | Mapping, authorization and activation |
 | abap-templates | [v0.1.0](https://github.com/abap-documents/abap-templates/tree/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-templates/tree/v0.1.0-702) | Catalog persistence and inheritance |
 | abap-textblocks | [v0.3.0](https://github.com/abap-documents/abap-textblocks/tree/v0.3.0) | [v0.3.0-702](https://github.com/abap-documents/abap-textblocks/tree/v0.3.0-702) | Translation and transport policy |
 | app-branding-editor | [v0.1.0](https://github.com/abap-documents/app-branding-editor/tree/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/app-branding-editor/tree/v0.1.0-702) | Browser round trip and host compatibility |
 | app-chart-editor | [v0.5.0](https://github.com/abap-documents/app-chart-editor/tree/v0.5.0) | [v0.5.0-702](https://github.com/abap-documents/app-chart-editor/tree/v0.5.0-702) | Browser round trip and host compatibility |
-| app-document-studio | [v0.6.1](https://github.com/abap-documents/app-document-studio/tree/v0.6.1) | [v0.6.1-702](https://github.com/abap-documents/app-document-studio/tree/v0.6.1-702) | Host approval of native attachments |
+| app-document-compare | [v0.1.0](https://github.com/abap-documents/app-document-compare/tree/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/app-document-compare/tree/v0.1.0-702) | OCR and reader compatibility |
+| app-document-studio | [v0.7.0](https://github.com/abap-documents/app-document-studio/tree/v0.7.0) | [v0.7.0-702](https://github.com/abap-documents/app-document-studio/tree/v0.7.0-702) | Host approval of native attachments |
 | app-docx-template-editor | [v0.5.0](https://github.com/abap-documents/app-docx-template-editor/tree/v0.5.0) | [v0.5.0-702](https://github.com/abap-documents/app-docx-template-editor/tree/v0.5.0-702) | Browser round trip and host compatibility |
 | app-einvoice-viewer | [v0.5.0](https://github.com/abap-documents/app-einvoice-viewer/tree/v0.5.0) | [v0.5.0-702](https://github.com/abap-documents/app-einvoice-viewer/tree/v0.5.0-702) | Browser round trip and host compatibility |
 | app-html-editor | [v0.5.0](https://github.com/abap-documents/app-html-editor/tree/v0.5.0) | [v0.5.0-702](https://github.com/abap-documents/app-html-editor/tree/v0.5.0-702) | Browser round trip and host compatibility |
@@ -45,4 +56,4 @@ These are source and browser checks. Each entry remains in the 0.x series. Revie
 | app-pdf-form-editor | [v0.2.0](https://github.com/abap-documents/app-pdf-form-editor/tree/v0.2.0) | [v0.2.0-702](https://github.com/abap-documents/app-pdf-form-editor/tree/v0.2.0-702) | Browser round trip and host compatibility |
 | app-textblock-editor | [v0.5.0](https://github.com/abap-documents/app-textblock-editor/tree/v0.5.0) | [v0.5.0-702](https://github.com/abap-documents/app-textblock-editor/tree/v0.5.0-702) | Browser round trip and host compatibility |
 | samples | [v0.2.0](https://github.com/abap-documents/samples/tree/v0.2.0) | [v0.2.0-702](https://github.com/abap-documents/samples/tree/v0.2.0-702) | Activation on supported releases |
-| templates | [v0.5.0](https://github.com/abap-documents/templates/tree/v0.5.0) | — | Business review of wording |
+| templates | [v0.6.0](https://github.com/abap-documents/templates/tree/v0.6.0) | — | Business review of wording |

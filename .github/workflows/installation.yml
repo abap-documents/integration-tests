@@ -23,11 +23,14 @@ jobs:
       - run: python3 check.py
       - run: python3 test_docdiff.py
       - run: python3 contracts.py
+      - run: python3 sdk.py
       - run: python3 dependencies.py
       - run: node cases.mjs
       - run: node performance.mjs
       - run: python3 format_matrix.py
       - run: python3 quality.py
+      - run: python3 -m unittest discover -s .repos/abap-document-archive
+      - run: python3 archive_flow.py
       - run: python3 -m unittest discover -s .repos/abap-output/worker
       - run: python3 scans.py
       - run: python3 visual.py

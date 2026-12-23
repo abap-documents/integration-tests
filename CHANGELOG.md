@@ -1,5 +1,9 @@
 # Changes
 
+## 0.6.0
+
+Publish the 2027.3 preview with exact row and payable checks, English gallery checks, archive and comparison coverage.
+
 ## 0.5.0
 
 ABAP Documents 2027.2 preview. Verify the matched proof images, localized documentation and combined installation. Compare external files using custom field profiles, repeated items, optional OCR and printable reports.
