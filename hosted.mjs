@@ -24,7 +24,7 @@ try{
  await home.selectOption('#name','Industrial');
  assert.equal(await home.inputValue('#primary'),'#303947');
  console.log('installer, gallery and brand OK');
- for(const path of ['docs/get-started/de.html','docs/get-started/business.html','docs/abap-output/']){
+ for(const path of ['docs/deutsch/inhalt.html','docs/deutsch/abap-docx/index.html','docs/get-started/de.html','docs/get-started/business.html','docs/abap-output/']){
  const r=await home.goto(url+path);console.log(path,r.status());assert.equal(r.status(),200);
  }
  {

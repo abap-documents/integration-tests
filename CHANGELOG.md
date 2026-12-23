@@ -1,5 +1,9 @@
 # Changes
 
+## 0.5.0
+
+ABAP Documents 2027.2 preview. Verify the matched proof images, localized documentation and combined installation. Compare external files using custom field profiles, repeated items, optional OCR and printable reports.
+
 ## 0.4.0
 
 ABAP Documents platform 2027.1 preview. Pin 24 packages, exercise order successors and altered downloads, reconcile line items across PDF, Word, HTML and invoice XML, and render up to 1,000 positions. See PLATFORM.md for installation and limitations.

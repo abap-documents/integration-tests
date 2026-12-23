@@ -30,3 +30,28 @@ Der letzte Parameter enthält den gemeinsamen Dateinamen ohne Endung. Das Progra
 | HTML cells | Die HTML-Tabelle enthält eine unerwartete Anzahl von Zellen. Prüfe die verwendete Vorlage. |
 
 Die Prüfung ist für die mitgelieferten Belege bestimmt. Eine beliebige Fremdrechnung, die Bankverbindung, Vertragsbedingungen, steuerliche Zulässigkeit und rechtsverbindliche Freigaben bleiben außerhalb des Prüfbereichs.
+
+## Verschiedene Fremdvorlagen vergleichen
+
+Mit Python 3.9 oder neuer vergleicht docdiff.py mindestens zwei Dateien lokal. Nutze einen neuen Ausgabeordner. Die erste Datei dient als Referenz.
+
+```sh
+python3 docdiff.py original.docx kopie.pdf export.html --out textvergleich
+python3 docdiff.py rechnung.txt daten.xml --profile fields.json --out feldvergleich
+python3 docdiff.py scan.png scan.pdf --ocr deu --out scanvergleich
+```
+
+Der Textvergleich vereinheitlicht Unicode und Leerraum. Er berücksichtigt die Reihenfolge. Der Feldvergleich verwendet je Feld einen regulären Ausdruck mit einer Klammergruppe. Ein Schlüssel wie `.xml` überschreibt das Standardmuster für eine Dateiendung. Verwende nur geprüfte lokale Profile. Passe fields.json an deine Vorlagen an. Alle Felder sind Pflichtfelder. Wiederholte Positionen werden in ihrer Reihenfolge verglichen. Eindeutige Beträge mit Komma oder Punkt und zwei Nachkommastellen sind im Beispiel vorgesehen. Vermeide Tausendertrennzeichen.
+
+Die Ausgabe enthält report.json und report.html. Der Rückgabewert 0 bedeutet Übereinstimmung der geprüften Inhalte, 1 bedeutet Abweichung oder fehlendes Pflichtfeld und 2 bedeutet Prüffehler. Drucke den HTML-Bericht bei Bedarf als PDF. Berichte enthalten Text aus den Eingabedateien.
+
+| Format | Auswertung |
+| --- | --- |
+| PDF | Poppler mit pdftotext. Bei OCR zusätzlich pdfinfo und pdftoppm. |
+| DOCX, ODT | Textabsätze, bei Word auch Kopf- und Fußzeilen |
+| XLSX | Gespeicherte Zellwerte ohne Neuberechnung und Anzeigeformat |
+| HTML, XML, SVG | Text beziehungsweise XML-Elementnamen und Textwerte |
+| TXT, CSV, MD, JSON, ZPL | UTF-8-Text |
+| PNG, JPEG, TIFF, gescannte PDF | Tesseract mit installiertem Sprachpaket. OCR für PDF ist auf 50 Seiten begrenzt. |
+
+OCR kann Zeichen verwechseln. Kontrolliere Zahlen am Original. Die Prüfung deckt keine Unterschriften, eingebetteten Bilder, Formatierung oder beliebige fachliche Regeln ab. Dateien bis 30 MB und Archive bis 80 MB entpackter Größe werden akzeptiert. Nur vertrauenswürdige lokale Dateien verarbeiten.
