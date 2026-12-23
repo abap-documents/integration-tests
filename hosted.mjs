@@ -15,7 +15,7 @@ try{
  await home.selectOption('#task','full',{timeout:15000});
  await home.selectOption('#target','-702');
  const manifest=JSON.parse((await import('node:fs')).readFileSync('releases.json'));
- assert.equal(await home.locator('#packages a').count(),14);
+ assert.equal(await home.locator('#packages a').count(),15);
  for(const [repo,entry] of Object.entries(manifest)){
    if(repo.startsWith('abap-')&&repo!=='abap-textblocks')assert.ok((await home.locator('#packages').innerText()).includes(repo+' '+entry.tag+'-702'),repo);
  }
@@ -32,6 +32,14 @@ try{
  await home.click('#go');
  await home.waitForSelector('tr[data-changed]');
  assert.match(await home.locator('tbody').innerText(),/Amount due.*Changed/);
+ for(const path of ['app-document-archive/','app-output-manager/','app-pdf-form-editor/dynamic.html','app-document-studio/flow.html']){
+  await home.goto(url+path);
+  assert.equal(await home.locator('html').getAttribute('lang'),'en');
+  const missing=await home.locator('input,textarea,select').evaluateAll(nodes=>nodes.filter(n=>!n.labels?.length&&!n.ariaLabel).map(n=>n.id));
+  assert.deepEqual(missing,[],path);
+  assert.equal(await home.locator('h1').count(),1);
+  assert.doesNotMatch(await home.locator('body').innerText(),/Deutsche Anleitung|Alle Kapitel auf Deutsch|Auftragsbestätigung/);
+ }
  await home.goto(url+'app-branding-editor/');
  await home.selectOption('#name','Industrial');
  assert.equal(await home.inputValue('#primary'),'#303947');

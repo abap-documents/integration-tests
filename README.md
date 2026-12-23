@@ -67,3 +67,9 @@ After check.py and contracts.py, run `python3 sdk.py` to collect the pinned ABAP
 - Keep an old JSON project, import it in Studio and compare seller, buyer, currency, dates, lines and totals after regeneration. Attach originals before saving a ZIP.
 - Verify that buyer order, sales order and shipment IDs are distinct. A generic predecessor reference alone no longer sets the purchase order. Follow scripts/roundtrip.mjs in Studio for the billing and rounding checks.
 - Use archive_flow.py for approved local output, and quality.py for amounts, line edits and inserted rows. These scripts use fixtures produced by the combined workflow.
+
+## 2027.4 preview
+
+Run packages.py after check.py to export per-repository ZIPs for both tagged ABAP source families. The package index includes commit IDs, checksums and abapGit metadata indicators. Install a consistent family. Third-party frameworks, host-specific settings, the separate template bundle and the Studio web runtime are outside the ABAP source archive. SAP activation is unverified.
+
+The visual-baselines folder contains 256 × 384 grayscale samples from the previous combined release (run 51324391638). Each region and overall page must remain within the tolerances in visual.py. Update references deliberately after reviewing changed outputs. The performance check enforces median limits for synthetic cases only. The browser workflow exercises the deployed applications with sample data, including approval, retry, confirmation and outstanding quantities.

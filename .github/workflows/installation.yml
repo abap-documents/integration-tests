@@ -24,6 +24,7 @@ jobs:
       - run: python3 test_docdiff.py
       - run: python3 contracts.py
       - run: python3 sdk.py
+      - run: python3 packages.py
       - run: python3 dependencies.py
       - run: node cases.mjs
       - run: node performance.mjs
@@ -31,6 +32,10 @@ jobs:
       - run: python3 quality.py
       - run: python3 -m unittest discover -s .repos/abap-document-archive
       - run: python3 archive_flow.py
+      - run: node .repos/abap-document-flow/test.mjs
+      - run: node .repos/app-document-compare/test.mjs
+      - run: python3 english_check.py
+        working-directory: .repos/templates
       - run: python3 -m unittest discover -s .repos/abap-output/worker
       - run: python3 scans.py
       - run: python3 visual.py
@@ -43,7 +48,7 @@ jobs:
           node teamcheck.mjs
       - name: Verify the deployed editors after publication
         if: github.event_name != 'pull_request'
-        run: node hosted.mjs && node process.mjs && node native.mjs
+        run: node hosted.mjs && node process.mjs && node native.mjs && node platform.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: synthetic-order
