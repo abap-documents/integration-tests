@@ -6,7 +6,7 @@ root=Path('.repos')
 index=[]
 with zipfile.ZipFile('results/Offline-Sources.zip','w') as bundle:
     for name,pin in pins.items():
-        if name=='templates':
+        if 'downport' not in pin:
             continue
         for key,suffix in [('sha',''),('downport','-702')]:
             sha=pin[key]

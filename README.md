@@ -10,6 +10,10 @@ Use Python 3.10+, Node 22, Git, npm and Poppler (pdftotext). Run `python3 check.
 3. Render synthetic orders of 1, 10 and 30 positions. Read back XML, verify Word ZIP integrity and document text, parse SVG, extract PDF text and check HTML and ZPL. Two items at EUR 123.45 plus 19% VAT must total EUR 293.81.
 4. Download the synthetic-order artifact from Actions. Inspect the PDF and SVG visually. Timings and byte counts in results/benchmark.json are observations from transpiled code. Startup cost affects the first measurement.
 
+[releases.json](releases.json) is the one list of released revisions. The table in [PLATFORM.md](PLATFORM.md) is written from it by `python3 matrix.py` (the workflow fails while it differs), the start page reads it when it is opened, and the documentation generates its release table from it. An entry with `downport` has ABAP source and a `-702` tag; one without has neither.
+
+To release, add the version to the CHANGELOG.md of the repository and merge. `python3 publish.py` lists every repository whose changelog is ahead of the manifest; `python3 publish.py --publish` creates the releases on `main` and the `-702` tags on the matching downport commit. It needs `gh` with write access to the repositories.
+
 Scheduled and manually triggered runs generate a candidate release manifest. Review the diff, copy approved revisions into releases.json and run the complete workflow before merging. A moved tag fails verification. No SAP, mail, archive or printer connection is used.
 
 ## Rendering checks

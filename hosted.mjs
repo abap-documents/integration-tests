@@ -14,12 +14,12 @@ try{
  await home.selectOption('#packLanguage','en');
  await home.selectOption('#task','full',{timeout:15000});
  await home.selectOption('#target','-702');
- const manifest=JSON.parse((await import('node:fs')).readFileSync('releases.json'));
- assert.equal(await home.locator('#packages a').count(),15);
- for(const [repo,entry] of Object.entries(manifest)){
-   if(repo.startsWith('abap-')&&repo!=='abap-textblocks')assert.ok((await home.locator('#packages').innerText()).includes(repo+' '+entry.tag+'-702'),repo);
- }
- assert.match(await home.locator('#packages').innerText(),new RegExp(JSON.parse((await import('node:fs')).readFileSync('releases.json'))['abap-output'].tag.replaceAll('.', '[.]')+'-702'));
+ // the page reads the published manifest, so the check reads the same one
+ const manifest=await (await fetch('https://raw.githubusercontent.com/abap-documents/integration-tests/main/releases.json')).json();
+ const expected=Object.entries(manifest).filter(([repo,entry])=>repo.startsWith('abap-')&&repo!=='abap-textblocks'&&entry.downport);
+ await home.waitForFunction(count=>document.querySelectorAll('#packages a').length===count,expected.length,{timeout:15000});
+ const listed=await home.locator('#packages').innerText();
+ for(const [repo,entry] of expected)assert.ok(listed.includes(repo+' '+entry.tag+'-702'),repo);
  await home.fill('#search','Word');
  assert.ok(await home.locator('section[aria-labelledby="tools"] li:visible').count()>=1);
  await home.selectOption('#group','sales');
@@ -32,7 +32,7 @@ try{
  await home.click('#go');
  await home.waitForSelector('tr[data-changed]');
  assert.match(await home.locator('tbody').innerText(),/Amount due.*Changed/);
- for(const path of ['app-document-archive/','app-output-manager/','app-pdf-form-editor/dynamic.html','app-document-studio/flow.html']){
+ for(const path of ['app-document-archive/','app-document-archive/output-manager/','app-pdf-form-editor/dynamic.html','app-document-studio/flow.html']){
   await home.goto(url+path);
   assert.equal(await home.locator('html').getAttribute('lang'),'en');
   const missing=await home.locator('input,textarea,select').evaluateAll(nodes=>nodes.filter(n=>!n.labels?.length&&!n.ariaLabel).map(n=>n.id));

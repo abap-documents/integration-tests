@@ -9,7 +9,7 @@ def build():
         for path in ('PLATFORM.md','releases.json','api.json','README.md','compare.py','docdiff.py','fields.json'):
             out.write(path)
         for repo,ref in pins.items():
-            if repo=='templates':
+            if 'downport' not in ref:
                 continue
             root=Path('.repos')/repo
             commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
@@ -20,8 +20,8 @@ def build():
                 out.write(root/item,repo+'/'+item)
     with zipfile.ZipFile(target) as src:
         assert src.testzip() is None
-        for repo in pins:
-            if repo!='templates':
+        for repo,ref in pins.items():
+            if 'downport' in ref:
                 assert any(f.startswith(repo+'/src/') for f in src.namelist()),repo
 
 if __name__=='__main__':
