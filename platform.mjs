@@ -21,7 +21,7 @@ try{
  await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('Stored archive'));
  await p.goto(url+'app-document-archive/');await click('Approve');await click('Queue output');
  await p.waitForSelector('article:has-text("ISSUED")');
- await p.goto(url+'app-output-manager/');
+ await p.goto(url+'app-document-archive/output-manager/');
  for(const action of ['Simulate failure','Retry','Simulate send','Confirm receipt'])await click(action);
  await p.waitForSelector('article:has-text("Simulated receipt")');
  await p.goto(url+'app-document-studio/projects.html');await p.waitForSelector('#lines input');

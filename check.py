@@ -33,7 +33,7 @@ pins=read('releases.json')
 checkout(pins)
 def verify_downport(pair):
     name,item=pair
-    if name!='samples' and not name.startswith(('abap-', 'app-')):return
+    if 'downport' not in item:return
     ref='refs/tags/'+item['tag']+'-702'
     run('git','fetch','--quiet','--depth=2','https://github.com/abap-documents/'+name,ref,cwd=root/name)
     commits=subprocess.check_output(['git','rev-list','--first-parent','-2','FETCH_HEAD'],cwd=root/name,text=True).splitlines()
@@ -52,7 +52,7 @@ objects={}
 combined=Path('combined')
 if combined.exists():shutil.rmtree(combined)
 for name in pins:
-    if name=='templates':continue
+    if 'downport' not in pins[name]:continue
     src=root/name/'src'
     assert src.exists(),name
     for p in src.rglob('*.xml'):
