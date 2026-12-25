@@ -58,7 +58,7 @@ Run `python3 docdiff.py first.docx second.pdf --out review` for a text compariso
 
 Use [the upgrade guide and readiness matrix](PLATFORM.md). The full renderer now runs through 1,000 positions. At 10,000 rows only calculation runs. The quality job emits timing warnings. It checks generated PDF pages against a coarse grayscale baseline and compares each generated summary against CII. Run `python3 compare.py results/lines-30` with Poppler installed for a JSON and printable HTML report. Use trusted synthetic files with a common stem. The normalized checks cover buyer, number, total and ordered line names and amounts. Quantity is compared in Word and PDF. This is specific to the included summaries. It does not interpret arbitrary layouts or validate legal compliance. The workflow also alters each of four formats separately to verify that differences are detected.
 
-[Deutsche Anleitung für die lokale Belegprüfung](PRUEFUNG.md)
+[How to check documents locally](CHECKING.md)
 
 The hosted native.mjs test opens all six editors in sequence, requests a rendered file and checks the actual bytes inside the resulting project ZIP. For offline verification use STUDIO with a local root URL ending in a slash. In this mode the browser blocks requests outside that origin.
 

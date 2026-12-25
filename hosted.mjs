@@ -7,11 +7,7 @@ const home=await context.newPage();
 try{
  await home.goto(url);
  assert.equal(await home.locator('html').getAttribute('lang'),'en');
- assert.doesNotMatch(await home.locator('body').innerText(),/Deutsche Anleitung|Alle Kapitel auf Deutsch|Auftragsbestätigung/);
  assert.equal(await home.locator('#packs h3').first().innerText(),'Quotation');
- await home.selectOption('#packLanguage','de');
- assert.equal(await home.locator('#packs h3').first().innerText(),'Angebot');
- await home.selectOption('#packLanguage','en');
  await home.selectOption('#task','full',{timeout:15000});
  await home.selectOption('#target','-702');
  // the page reads the published manifest, so the check reads the same one
@@ -38,13 +34,12 @@ try{
   const missing=await home.locator('input,textarea,select').evaluateAll(nodes=>nodes.filter(n=>!n.labels?.length&&!n.ariaLabel).map(n=>n.id));
   assert.deepEqual(missing,[],path);
   assert.equal(await home.locator('h1').count(),1);
-  assert.doesNotMatch(await home.locator('body').innerText(),/Deutsche Anleitung|Alle Kapitel auf Deutsch|Auftragsbestätigung/);
  }
  await home.goto(url+'app-branding-editor/');
  await home.selectOption('#name','Industrial');
  assert.equal(await home.inputValue('#primary'),'#303947');
  console.log('installer, gallery and brand OK');
- for(const path of ['docs/deutsch/inhalt.html','docs/deutsch/abap-docx/index.html','docs/get-started/de.html','docs/get-started/business.html','docs/abap-output/']){
+ for(const path of ['docs/get-started/business.html','docs/abap-output/']){
  const r=await home.goto(url+path);console.log(path,r.status());assert.equal(r.status(),200);
  }
  {

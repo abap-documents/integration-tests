@@ -17,20 +17,19 @@ This release combines the source pins in [releases.json](releases.json). Use [th
 - Studio 0.7 freezes unit prices by default for partial deliveries. To preserve earlier tier behavior choose recalculation. Import a legacy JSON file first, then save an updated ZIP. JSON alone omits binary attachments.
 - Use the editable native summary alongside the image proof. Check page breaks and Western font coverage before switching renderers.
 - Test approval against the precise archived version. Output 0.4 accepts up to 64 MB and 64 entries for preview. Keep old packages during migration.
-- Use the English gallery by default. Existing German templates keep their paths. The optional German edition is machine translated.
 
 ## Earlier changes
 
 - Business documents 0.5 adds quantity reconciliation, volume pricing and outstanding balances. Preserve posted lines and units when integrating the new helpers.
 - The six editors at 0.5 can send the last rendered file back to Studio 0.6.1. Use Preview first. Export the ZIP before navigating away.
 - Studio 0.6 provides image-based proofs and a separate originals folder. Save your old JSON projects first. New fields default to zero in older projects. Offline users should export before stopping the local server.
-- Use docdiff.py for normalized text or explicit field profiles. [German instructions](PRUEFUNG.md) describe supported formats, OCR and error handling.
+- Use docdiff.py for normalized text or explicit field profiles. [The instructions](CHECKING.md) describe supported formats, OCR and error handling.
 
 ## Previous preview
 
 - Business documents 0.4 adds successor references and changes commercial captions, quote validity and Word paragraphs. Review text-based integrations and reference expectations.
 - Studio 0.5 maps quotation links to quotations. Select Invoice to create invoice XML. CSV accepts a sixth unit discount column. Existing five-field rows retain their net unit price.
-- Templates 0.5 provides German and English HTML print forms. Page groups cover 12 items. Long content can wrap.
+- Templates 0.5 provides HTML print forms. Page groups cover 12 items. Long content can wrap.
 - Run the combined workflow for public declarations, synthetic order comparison, review roles, large orders, label scans, page checks and deployed browser interactions.
 
 ## Compatibility and readiness

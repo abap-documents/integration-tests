@@ -124,7 +124,7 @@ def main():
         status=int(bool(report['differences']))
     except Exception as exc:
         report['error']=str(exc);status=2
-    report['result']=['Equal / Gleich','Different / Abweichung','Unreadable / Nicht prüfbar'][status]
+    report['result']=['Equal','Different','Unreadable'][status]
     data=json.dumps(report,indent=2,ensure_ascii=False)
     (args.out/'report.json').write_text(data)
     (args.out/'report.html').write_text('<!doctype html><meta charset="utf-8"><title>Comparison</title><style>body{font:16px system-ui;margin:4vw}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>'+report['result']+'</h1><pre>'+html.escape(data)+'</pre>')
