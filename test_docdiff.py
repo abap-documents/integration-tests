@@ -24,6 +24,19 @@ class TestDocuments(unittest.TestCase):
         self.assertEqual(len(compare([p,p],self.profile)),3)
         p.write_text('')
         with self.assertRaises(ValueError):compare([p,p])
+    def test_html_head(self):
+        text=self.write('a.txt','Invoice RE-42')
+        for page in ['<!doctype html><html><head><meta charset="utf-8"><title>Order</title><body><p>Invoice RE-42</p></body></html>',
+                     '<!doctype html><head><title>Order</title><p>Invoice RE-42</p>',
+                     '<!doctype html><title>Order</title><p>Invoice RE-42</p>',
+                     '<html><head><style>p{color:red}</style></head><body><p>Invoice RE-42</p></body></html>']:
+            self.assertEqual(compare([text,self.write('a.html',page)]),[],page)
+    def test_decimal_separator(self):
+        p=self.write('a.txt','Total 33,33')
+        profile={'amount':{'pattern':r'Total\s+([0-9.,]+)','decimal':'.'}}
+        with self.assertRaisesRegex(ValueError,'Ambiguous number 33,33'):compare([p,p],profile)
+        profile['amount']['decimal']=','
+        self.assertEqual(compare([p,p],profile),[])
     def test_containers(self):
         for suffix,member,data in [('docx','word/document.xml','<d><p><t>Hello</t></p></d>'),('odt','content.xml','<d><p>Hello</p></d>'),('xlsx','xl/worksheets/sheet1.xml','<d><row><c t="inlineStr"><is><t>Hello</t></is></c></row></d>')]:
             path=self.root/('a.'+suffix)
