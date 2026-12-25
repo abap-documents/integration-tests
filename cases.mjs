@@ -10,7 +10,7 @@ for(const [currency,kind,qty,price,expected] of [
  const base=await classes.ZABAPDOC_CL_ADOC_EINV_DEMO.invoice(),inv=base.get();
  inv.t_allowance_charge.clear();inv.currency.set(currency);
  const row=inv.t_line.array()[0].clone(),r=row.get();
- r.name.set('Prüfung & Ventil <B> '+('größer '.repeat(5)).trim());r.description.clear();
+ r.name.set('Crème & Valve <B> '+('façade '.repeat(5)).trim());r.description.clear();
  r.quantity.set(qty);r.net_price.set(price);
  inv.t_line.clear();inv.t_line.append(row);
  const doc=await api.from_invoice({invoice:base});doc.get().kind.set(kind);
