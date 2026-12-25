@@ -9,7 +9,7 @@ for(const count of [1,10,30,100,1000,10000]){
  const first=d.t_line.array()[0].clone();d.t_line.clear();d.t_allowance_charge.clear();
  for(let i=1;i<=count;i++){
    const line=first.clone(),v=line.get();
-   v.name.set('Pumpe '+i);v.id.set(String(i));v.quantity.set(1.5);v.net_price.set(10);v.vat_rate.set(i%2?7:19);
+   v.name.set('Pump '+i);v.id.set(String(i));v.quantity.set(1.5);v.net_price.set(10);v.vat_rate.set(i%2?7:19);
    d.t_line.append(line);
  }
  const mode=count>1000?'calculate':'render';

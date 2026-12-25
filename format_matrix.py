@@ -12,8 +12,8 @@ for n in (1,10,30,100):
     pdf=sp.check_output(['pdftotext',prefix.with_suffix('.pdf'),'-'],text=True)
     html=prefix.with_suffix('.html').read_text()
     for data in [doc,pdf,html]:
-        assert f'{gross:.2f}' in data and f'Pumpe {n}' in data,(n,data[-200:])
-        assert data.count('Pumpe ')==n,(n,data.count('Pumpe '))
+        assert f'{gross:.2f}' in data and f'Pump {n}' in data,(n,data[-200:])
+        assert data.count('Pump ')==n,(n,data.count('Pump '))
     assert all(p.strip() for p in pdf.rstrip().split('\f'))
     ET.parse(prefix.with_suffix('.svg'))
     assert xml.findtext('.//{*}ExchangedDocument/{*}ID') in prefix.with_suffix('.zpl').read_text()
