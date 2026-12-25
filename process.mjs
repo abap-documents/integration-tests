@@ -18,7 +18,7 @@ async function bundle(){
 }
 try{
  await p.goto((process.env.STUDIO||'https://abap-documents.github.io/app-document-studio/')+'projects.html?template=quotation-ready');
- await p.fill('#buyer','Testwerk 42');
+ await p.fill('#buyer','Test plant 42');
  await p.fill('#number','REVIEW42');
  await p.fill('[aria-label="Discount / unit 1"]','5');
  const z=await bundle();
@@ -26,7 +26,7 @@ try{
  assert(Buffer.from(z['proof.pdf']).includes(proof));
  assert(strFromU8(z['proof.html']).includes(Buffer.from(proof).toString('base64')));
  const doc=strFromU8(unzipSync(z['letter.docx'])['word/document.xml']);
- assert(doc.includes('Testwerk 42')&&doc.includes('REVIEW42')&&!doc.includes('{REF}'));
+ assert(doc.includes('Test plant 42')&&doc.includes('REVIEW42')&&!doc.includes('{REF}'));
  assert(strFromU8(z['REVIEW42.html']).includes('Quotation total'));
  await p.setInputFiles('#checkCopies',[
   {name:'REVIEW42.html',mimeType:'text/html',buffer:Buffer.from(z['REVIEW42.html'])},
