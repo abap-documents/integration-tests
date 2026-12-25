@@ -2,3 +2,4 @@
 combined/
 results/
 lint.json
+__pycache__/
