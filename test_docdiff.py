@@ -8,7 +8,7 @@ class TestDocuments(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root=Path(tmp.name)
         self.profile=json.loads(Path('fields.json').read_text())
-        self.first=self.write('first.txt','Rechnung #RE-42\nPosition A1\nPosition A2\nGesamt 33,33 EUR')
+        self.first=self.write('first.txt','Invoice #RE-42\nPosition A1\nPosition A2\nTotal 33,33 EUR')
         self.second=self.write('other.xml','<d><InvoiceID>RE-42</InvoiceID><Product>A1</Product><Product>A2</Product><AmountDue>33.33</AmountDue></d>')
     def write(self,name,data):
         path=self.root/name;path.write_text(data);return path
