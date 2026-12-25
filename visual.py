@@ -74,7 +74,7 @@ for count,reference in baseline.items():
 run(['libreoffice','--headless','--convert-to','pdf','--outdir',word,out/'lines-1000.docx'],check=True,timeout=90)
 converted=word/'lines-1000.pdf'
 text=check_output(['pdftotext',converted,'-'],text=True)
-assert text.count('Pumpe ')==1000
+assert text.count('Pump ')==1000
 pages=text.rstrip().split('\f')
 assert all(page.strip() for page in pages)
 run(['pdftoppm','-scale-to','480','-png',converted,word/'page'],check=True,timeout=90)
