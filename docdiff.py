@@ -10,14 +10,19 @@ class Visible(HTMLParser):
         super().__init__()
         self.data=[]
         self.hidden=0
+        self.head=False
     def handle_starttag(self,tag,attrs):
-        if tag in ('script','style','head','template'): self.hidden+=1
+        # </head> and <body> may be omitted: the head ends with the first element it cannot hold
+        if tag=='head':self.head=True
+        elif tag not in ('title','meta','link','style','script','base','noscript','template'):self.head=False
+        if tag in ('script','style','title','template'): self.hidden+=1
         if tag in ('br','tr','div','li','p','section','h1','h2','h3'):self.data.append('\n')
         if tag in ('td','th'):self.data.append(' ')
     def handle_endtag(self,tag):
-        if tag in ('script','style','head','template'):self.hidden=max(0,self.hidden-1)
+        if tag=='head':self.head=False
+        if tag in ('script','style','title','template'):self.hidden=max(0,self.hidden-1)
     def handle_data(self,data):
-        if not self.hidden:self.data.append(data)
+        if not self.hidden and not self.head:self.data.append(data)
 
 def xml(data):
     if b'<!DOCTYPE' in data.replace(b'\0',b'').upper():raise ValueError('DTD unsupported')
@@ -82,7 +87,7 @@ def fields(text,path,profile):
             if spec.get('decimal'):
                 sep=spec['decimal']
                 if sep=='auto':sep=',' if value.rfind(',')>value.rfind('.') else '.'
-                if sep not in (',','.') or not re.fullmatch(r'[+-]?\d+(?:[.,]\d+)?',value):raise ValueError('Ambiguous number '+value)
+                if sep not in (',','.') or not re.fullmatch(r'[+-]?\d+(?:'+re.escape(sep)+r'\d+)?',value):raise ValueError('Ambiguous number '+value)
                 value=format(Decimal(value.replace(sep,'.')).quantize(Decimal('0.01')),'f')
             values.append(value)
         results[key]=values
