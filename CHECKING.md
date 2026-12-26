@@ -48,7 +48,7 @@ The output contains report.json and report.html. Exit code 0 means the checked c
 | Format | Evaluation |
 | --- | --- |
 | PDF | Poppler with pdftotext. With OCR also pdfinfo and pdftoppm. |
-| DOCX, ODT | Paragraphs and headings, for Word also headers and footers |
+| DOCX, ODT | Paragraphs and headings, text boxes, for Word also headers and footers. Footnotes are read from ODT only. |
 | XLSX | Stored cell values without recalculation and display format |
 | HTML, XML, SVG | Text, or XML element names and text values |
 | TXT, CSV, MD, JSON, ZPL | UTF-8 text |

@@ -53,6 +53,27 @@ class TestDocuments(unittest.TestCase):
     def test_odt_headings_and_separators(self):
         path=self.archive('a.odt',{'content.xml':'<d><h>Invoice</h><p>Total<tab/>33<span>.33</span><line-break/>EUR<s/>net</p></d>'})
         self.assertEqual(extract(path),'Invoice\nTotal 33.33 EUR net')
+    def test_word_text_box(self):
+        box='<txbxContent><p><r><t>Box</t></r></p></txbxContent>'
+        path=self.archive('a.docx',{'word/document.xml':'<d><p><r><t>RE</t><noBreakHyphen/><t>42</t></r><r><AlternateContent><Choice>'+box+'</Choice><Fallback>'+box+'</Fallback></AlternateContent></r></p></d>'})
+        self.assertEqual(extract(path),'RE-42\nBox')
+    def test_odt_note(self):
+        path=self.archive('a.odt',{'content.xml':'<d><p>Total<note><note-body><p>Net</p></note-body></note> 33.33</p></d>'})
+        self.assertEqual(extract(path),'Total 33.33\nNet')
+    def test_text_behind_an_element(self):
+        first,second=[self.write(name+'.svg','<svg><text>Total <tspan>net</tspan> '+amount+'</text></svg>') for name,amount in (('a','33.33'),('b','99.99'))]
+        self.assertEqual(extract(first),'text Total\ntspan net\ntext 33.33')
+        self.assertEqual(len(compare([first,second])),1)
+    def test_more_than_two_decimals(self):
+        profile={'price':{'pattern':r'Price\s+([0-9.]+)','decimal':'.'}}
+        files=[self.write(str(i)+'.txt','Price '+v) for i,v in enumerate(['10.001','10.004','10.0010','33.3','33.300'])]
+        self.assertEqual(len(compare(files[:2],profile)),1)
+        self.assertEqual(compare([files[0],files[2]],profile),[])
+        self.assertEqual(compare(files[3:],profile),[])
+    def test_formula_results(self):
+        sheet=lambda cell:self.archive('a.xlsx',{'xl/worksheets/sheet1.xml':'<d><row><c><v>1</v></c>'+cell+'</row></d>'})
+        self.assertEqual(extract(sheet('<c t="str"><f>IF(A1=1,"","x")</f><v></v></c>')).strip(),'1')
+        with self.assertRaisesRegex(ValueError,'Missing stored'):extract(sheet('<c><f>A1+1</f></c>'))
     def test_sheet_order(self):
         sheet=lambda text:'<d><row><c t="inlineStr"><is><t>'+text+'</t></is></c></row></d>'
         path=self.archive('a.xlsx',{f'xl/worksheets/sheet{n}.xml':sheet(str(n)) for n in (1,10,2)})
