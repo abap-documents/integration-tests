@@ -2,4 +2,7 @@
 combined/
 results/
 lint.json
+candidate.json
+api.diff
+api-risk.json
 __pycache__/

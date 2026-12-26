@@ -55,6 +55,8 @@ def pending(name,item):
 if __name__=='__main__':
     pins=json.loads(Path('releases.json').read_text())
     named=[arg for arg in sys.argv[1:] if not arg.startswith('--')]
+    unknown=[arg for arg in sys.argv[1:] if arg!='--publish' and arg not in pins]
+    if unknown:raise SystemExit('Not in releases.json: '+', '.join(unknown))
     todo=[p for p in (pending(name,item) for name,item in pins.items() if not named or name in named) if p]
     for p in [p for p in todo if p.get('done')]:
         print(p['name'],p['tag'],'is published - run updates.py to move the manifest')

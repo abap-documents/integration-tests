@@ -43,12 +43,12 @@ python3 docdiff.py scan.png scan.pdf --ocr eng --out scan-comparison
 
 The text comparison normalizes Unicode and white space. It takes the order into account. The field comparison uses one regular expression with one group per field. A key such as `.xml` replaces the default pattern for a file extension. Use reviewed local profiles only. Adapt fields.json to your templates. Every field is mandatory. Repeated line items are compared in their order. The example expects unambiguous amounts with a comma or a point and two decimals. Avoid thousands separators.
 
-The output contains report.json and report.html. Exit code 0 means the checked contents agree, 1 means a difference or a missing mandatory field, and 2 means the check failed. Print the HTML report as PDF if needed. Reports contain text of the input files.
+The output contains report.json and report.html. Exit code 0 means the checked contents agree, 1 means a difference or a missing mandatory field, and 2 means the check failed or the output folder exists already. Print the HTML report as PDF if needed. Reports contain text of the input files.
 
 | Format | Evaluation |
 | --- | --- |
 | PDF | Poppler with pdftotext. With OCR also pdfinfo and pdftoppm. |
-| DOCX, ODT | Paragraphs of text, for Word also headers and footers |
+| DOCX, ODT | Paragraphs and headings, for Word also headers and footers |
 | XLSX | Stored cell values without recalculation and display format |
 | HTML, XML, SVG | Text, or XML element names and text values |
 | TXT, CSV, MD, JSON, ZPL | UTF-8 text |

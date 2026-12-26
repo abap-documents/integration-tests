@@ -17,7 +17,7 @@ async function bundle(){
  return z;
 }
 try{
- await p.goto((process.env.STUDIO||'https://abap-documents.github.io/app-document-studio/')+'projects.html?template=quotation-ready');
+ await p.goto((process.env.STUDIO||'https://abap-documents.github.io/')+'app-document-studio/projects.html?template=quotation-ready');
  await p.fill('#buyer','Test plant 42');
  await p.fill('#number','REVIEW42');
  await p.fill('[aria-label="Discount / unit 1"]','5');
