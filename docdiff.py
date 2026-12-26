@@ -33,21 +33,40 @@ def xml(data):
     if b'<!DOCTYPE' in data.replace(b'\0',b'').upper():raise ValueError('DTD unsupported')
     return ET.fromstring(data)
 
-def word_text(paragraph):
+def local(node):
+    return node.tag.split('}')[-1]
+
+def paragraphs(node,tags):
+    # Word stores a text box twice: the fallback repeats the choice for older programs
+    if local(node)=='Fallback':return
+    if local(node) in tags:yield node
+    for child in node:yield from paragraphs(child,tags)
+
+def word_text(node):
     # tabs and line breaks separate words; <w:tabs> only defines the tab stops
+    # a paragraph inside, in a text box, is listed on its own
     parts=[]
-    stops=set(paragraph.iterfind('.//{*}tabs/{*}tab'))
-    for node in paragraph.iter():
-        if node in stops:continue
-        name=node.tag.split('}')[-1]
-        if name=='t':parts.append(node.text or '')
+    for child in node:
+        name=local(child)
+        if name in ('p','tabs','Fallback'):continue
+        if name=='t':parts.append(child.text or '')
         elif name in ('tab','br','cr'):parts.append(' ')
+        elif name=='noBreakHyphen':parts.append('-')
+        else:parts.append(word_text(child))
     return ''.join(parts)
+
+def xml_text(node):
+    # the text behind an inner element belongs to the outer one
+    if node.text and node.text.strip():yield local(node)+' '+node.text.strip()
+    for child in node:
+        yield from xml_text(child)
+        if child.tail and child.tail.strip():yield local(node)+' '+child.tail.strip()
 
 def odf_text(node):
     parts=[node.text or '']
     for child in node:
-        parts.append(' ' if child.tag.split('}')[-1] in ('s','tab','line-break') else odf_text(child))
+        # a paragraph inside, in a note or a text box, is listed on its own
+        if local(child) not in ('p','h'):parts.append(' ' if local(child) in ('s','tab','line-break') else odf_text(child))
         parts.append(child.tail or '')
     return ''.join(parts)
 
@@ -80,16 +99,17 @@ def extract(path,ocr=None):
                             v=c.findtext('{*}v','')
                             if c.get('t')=='s':v=strings[int(v)]
                             if c.get('t')=='inlineStr':v=''.join(c.itertext())
-                            if c.find('{*}f') is not None and not v:raise ValueError('Missing stored formula result')
+                            # an empty text is a result, a missing one is not
+                            if c.find('{*}f') is not None and not v and not (c.get('t')=='str' and c.find('{*}v') is not None):raise ValueError('Missing stored formula result')
                             values.append(v)
                         rows.append(' '.join(values))
                 return '\n'.join(rows)
             names=['content.xml'] if ext=='.odt' else sorted(n for n in z.namelist() if re.fullmatch(r'word/(document|header\d+|footer\d+)\.xml',n))
             # a heading of ODT is <text:h>
             tags,text=(('p','h'),odf_text) if ext=='.odt' else (('p',),word_text)
-            return '\n'.join(text(p) for n in names for p in xml(z.read(n)).iter() if p.tag.split('}')[-1] in tags)
+            return '\n'.join(text(p) for n in names for p in paragraphs(xml(z.read(n)),tags))
     if ext in ('.xml','.svg'):
-        return '\n'.join(n.tag.split('}')[-1]+' '+n.text.strip() for n in xml(f.read_bytes()).iter() if n.text and n.text.strip())
+        return '\n'.join(xml_text(xml(f.read_bytes())))
     if ext in ('.htm','.html'):
         parser=Visible();parser.feed(f.read_text(encoding='utf-8-sig'));return ''.join(parser.data)
     if ext in ('.txt','.csv','.md','.json','.zpl'):return f.read_text(encoding='utf-8-sig')
@@ -113,7 +133,10 @@ def fields(text,path,profile):
                 sep=spec['decimal']
                 if sep=='auto':sep=',' if value.rfind(',')>value.rfind('.') else '.'
                 if sep not in (',','.') or not re.fullmatch(r'[+-]?\d+(?:'+re.escape(sep)+r'\d+)?',value):raise ValueError('Ambiguous number '+value)
-                value=format(Decimal(value.replace(sep,'.')).quantize(Decimal('0.01')),'f')
+                number=Decimal(value.replace(sep,'.')).normalize()
+                # 33.3 and 33.300 are equal, 10.001 and 10.004 are not
+                if number.as_tuple().exponent>-2:number=number.quantize(Decimal('0.01'))
+                value=format(number,'f')
             values.append(value)
         results[key]=values
     return results
