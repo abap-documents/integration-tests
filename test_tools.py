@@ -4,6 +4,7 @@ from pathlib import Path
 import jsonc
 from compare import part
 from matrix import HEAD,render
+from publish import changes
 
 class TestTools(unittest.TestCase):
     def test_configuration_with_comments(self):
@@ -25,6 +26,13 @@ class TestTools(unittest.TestCase):
         self.assertEqual((lines[0],lines[-1]),('Before','After'))
         self.assertTrue(lines[4].startswith('| a | [v2.0.0]') and lines[4].endswith('| By hand |') and 'v2.0.0-702' in lines[4])
         self.assertTrue(lines[5].endswith('| — | Not assessed |'))
+    def test_the_notes_of_a_release_hold_every_version_since_the_last_one(self):
+        log='# Changes\n\n## 0.11.1\n\nFix a font.\n\n## 0.11.0\n\nMigration: rename a call.\n\n## 0.10.0\n\nOld.\n\n## API policy\n\nText.\n'
+        self.assertEqual(changes(log,'v0.10.0'),('0.11.1','## 0.11.1\n\nFix a font.\n\n## 0.11.0\n\nMigration: rename a call.'))
+        self.assertEqual(changes(log,'v0.11.0'),('0.11.1','Fix a font.'))
+        self.assertIsNone(changes(log,'v0.11.1'))
+        self.assertIsNone(changes('# Changes\n','v0.1.0'))
+
     def test_publish_refuses_an_unknown_name(self):
         done=subprocess.run(['python3','publish.py','abap-pfd','--publish'],capture_output=True,text=True)
         self.assertEqual(done.returncode,1)
