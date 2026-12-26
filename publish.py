@@ -24,6 +24,15 @@ def gh(*args,data=None,missing=False):
 def number(tag):
     return tuple(int(part) for part in tag.lstrip('v').split('.'))
 
+def changes(log,tag):
+    """The newest version of a changelog and what changed since tag: a version between
+    the two was never released, so its section belongs to this release."""
+    found=re.findall(r'^## +(\d+\.\d+\.\d+) *\n(.*?)(?=^## |\Z)',log or '',re.S|re.M)
+    if not found or number(found[0][0])<=number(tag):return None
+    new=[(version,text.strip()) for version,text in found if number(version)>number(tag)]
+    if len(new)==1:return new[0]
+    return new[0][0],'\n\n'.join('## '+version+'\n\n'+text for version,text in new)
+
 def pending(name,item):
     repo='repos/abap-documents/'+name
     log=gh('-H','Accept: application/vnd.github.raw+json',repo+'/contents/CHANGELOG.md',missing=True)
@@ -31,14 +40,14 @@ def pending(name,item):
     if re.search(r'^## +\[?Unreleased',log or '',re.I|re.M):
         print(name+': CHANGELOG.md has a section Unreleased - give it a version to publish it')
         return None
-    found=re.search(r'^## +(\d+\.\d+\.\d+) *\n(.*?)(?=^## |\Z)',log or '',re.S|re.M)
-    if not found or number(found.group(1))<=number(item['tag']):return None
-    tag='v'+found.group(1)
+    found=changes(log,item['tag'])
+    if not found:return None
+    tag='v'+found[0]
     main=json.loads(gh(repo+'/commits/main'))['sha']
     # an earlier run may have published this version already, in whole or in part
     released=gh(repo+'/git/ref/tags/'+tag,missing=True) is not None
     if released:main=json.loads(gh(repo+'/commits/'+tag))['sha']
-    notes=[found.group(2).strip()]
+    notes=[found[1]]
     if name.startswith('app-'):notes.append(f'[Open the app](https://abap-documents.github.io/{name}/).')
     down=None
     if gh(repo+'/contents/src?ref='+main,missing=True):
