@@ -1,151 +1,115 @@
 {
-  "abap-branding": {
-    "tag": "v0.1.0",
-    "sha": "617570973288b424a739604b3a5f65171efdbadb",
-    "downport": "f5c954092268b8228a4ae5d361121f4ac227be79"
-  },
   "abap-business-documents": {
-    "tag": "v0.6.0",
-    "sha": "00e0954f3e4256b75f339a48f44a6b723cd96d07",
-    "downport": "2a3866ff3ff48128878ab505c564ac89c576fca9"
+    "tag": "v0.7.0",
+    "sha": "7a618ace1f98b8d403f7037e68d4f251d3ec7dfc",
+    "downport": "ea1510561f410e5370b685a79af1f91e03f7a126"
   },
   "abap-chart": {
-    "tag": "v0.6.0",
-    "sha": "f2be38f3dbfa272d12b7e981d9615c5869e45aaa",
-    "downport": "8a981833a8560d719da23646972b2fb07b95a769"
-  },
-  "abap-document-archive": {
-    "tag": "v0.1.0",
-    "sha": "c263812746dd9b472fcfc4b7d214cc509058fa9d",
-    "downport": "c263812746dd9b472fcfc4b7d214cc509058fa9d"
-  },
-  "abap-document-checks": {
-    "tag": "v0.1.0",
-    "sha": "ced5481b46a9731a12dd48877d2369c6f252870b",
-    "downport": "ab653409f1a04dcf485218e52bc3e2de4c9ade51"
-  },
-  "abap-document-flow": {
-    "tag": "v0.1.0",
-    "sha": "eaf078a8b0544f8b6d555922000d4658b8d5ce16",
-    "downport": "797f3615d7b43f5de7fca9b7cd5ab0f13a85f4f0"
+    "tag": "v0.6.1",
+    "sha": "4bf5fc94b3b558191d127557776080e7a32ce202",
+    "downport": "7c8dbb60e7943bb9b83fd80359aafcfd3ed0cfa6"
   },
   "abap-docx": {
-    "tag": "v0.6.0",
-    "sha": "0a147f95bb7c4468ca35c6973e1c6a4fc3d31950",
-    "downport": "620b3a5809088df97f401f02aa3f70d189fc68d5"
+    "tag": "v0.6.1",
+    "sha": "9fb00611c905b375657fa29e17ec20f6143bb24e",
+    "downport": "886046f122a06229528c756c160011c3601d5fd2"
   },
   "abap-einvoice": {
-    "tag": "v0.6.0",
-    "sha": "288297592800784e25571c2d1a8ca217858141eb",
-    "downport": "6a3f09f7ae516c6b6a22056378d2cc402c372aaf"
+    "tag": "v0.7.0",
+    "sha": "5285dd8814431da17eb4bc7e6afd4c840d8b6b3d",
+    "downport": "9eed05a860c24b2b901230d752a2a4bd2332b341"
   },
   "abap-html": {
-    "tag": "v0.3.0",
-    "sha": "663a327b21f555124bf38478764d2662568485fa",
-    "downport": "6099c820d3f8f112bac676d6eebdec152ed678bf"
+    "tag": "v0.3.1",
+    "sha": "8dd095445caf5674d90ae69b34711754a64bf838",
+    "downport": "2dbf93f12028d43d2917646bca3c79b0dc50d963"
   },
   "abap-label": {
-    "tag": "v0.6.0",
-    "sha": "f355c4ee0caf8cbbd2a8b5ec199685f95cb184a5",
-    "downport": "f8d46b3fa5c75bab046143bd2abecc1cd7af4399"
+    "tag": "v0.6.1",
+    "sha": "58401f863e8c5e21f84227b3296f42a7ff56f9e5",
+    "downport": "1cb8d8e8a46ec111290b3e71b54b7259ca507d89"
   },
   "abap-layout": {
-    "tag": "v0.2.0",
-    "sha": "b03e3aba797fc9f8088b480bd4adcd8f3c869ac9",
-    "downport": "8ed1f89d344d893f653e7a2e6c90e578064346c4"
+    "tag": "v0.3.0",
+    "sha": "373e545718f4f8ab07c8d346079aa39d8322e535"
   },
   "abap-output": {
-    "tag": "v0.4.0",
-    "sha": "ae873d8c9242edc03c20d7208e9bfcecf5e39510",
-    "downport": "68d737e4d5341447cf2bfa11cd3861602ad14110"
+    "tag": "v0.5.0",
+    "sha": "a0cae3a7e95dd09c9408024ca85c81ade38a167f",
+    "downport": "971dbf7dec01a2f76ff4374d0a22162f34546e60"
   },
   "abap-pdf": {
-    "tag": "v0.10.0",
-    "sha": "8d6cb3a72404c693c792ce91aa4be02f9ce516f6",
-    "downport": "feaf0b84176fa031ffc881575686d0c155cf5af9"
+    "tag": "v0.11.0",
+    "sha": "3e91ecfbf7395b7835b0e93eed42912b9de1423d",
+    "downport": "5d86fbc98b3467a09c07d05103be950c177c0d6b"
   },
   "abap-sap-integration": {
-    "tag": "v0.2.1",
-    "sha": "e79a6e1162bcc385c2492f0539aed421a28e66bb",
-    "downport": "8ca85b1a87426f941b76fdb1280225aede06b167"
-  },
-  "abap-templates": {
-    "tag": "v0.1.0",
-    "sha": "35ec1467134ffc57ee0d9d4c09a257cc3a3b38b4",
-    "downport": "69916f23d3cc57b0f9e269c91b4741d776a898e9"
+    "tag": "v0.3.0",
+    "sha": "a6280dacd73af1077b2c8e4ea46cd8d8727ec4ea",
+    "downport": "d1d502b63cfced9922480c2df96dbc23359a7fe6"
   },
   "abap-textblocks": {
-    "tag": "v0.3.0",
-    "sha": "b21214f7f1883cb5d566e731c11920d4d45cf47f",
-    "downport": "fe0a7ea24211fc605d3f040424a80ab225a3270a"
+    "tag": "v0.4.0",
+    "sha": "1872758b9c2210f48c3f93860b0d25094de96464",
+    "downport": "d9c6e1895e399b5f49e1e2537fe713a3de56d082"
   },
   "app-branding-editor": {
-    "tag": "v0.1.0",
-    "sha": "6103fc4946823efd54cb1c9309f36549e8329b6b",
-    "downport": "6103fc4946823efd54cb1c9309f36549e8329b6b"
+    "tag": "v0.1.1",
+    "sha": "4d25ad1621af8a668fb794f94e43a265bc9393df",
+    "downport": "4d25ad1621af8a668fb794f94e43a265bc9393df"
   },
   "app-chart-editor": {
-    "tag": "v0.5.0",
-    "sha": "c082b872b08131b50a7b7a61aa71050edf7b645a",
-    "downport": "81f09f59ad0f6f4a0623f7b028368ce8f533f221"
+    "tag": "v0.5.1",
+    "sha": "54904778f9330517597902c15a08714579368ba8",
+    "downport": "1639625cde081f3813fcb989104698a6892aed99"
   },
   "app-document-archive": {
-    "tag": "v0.1.0",
-    "sha": "96fe230f7d5007412ab65ba0a720145725eb9533",
-    "downport": "99b5d2c96cf63e258e410ab61ab06aa7f04e0bb0"
+    "tag": "v0.2.0",
+    "sha": "761af06193ec480dfe9ca6a61c09a9fa6878525b",
+    "downport": "4e80f5b324d0751d3bb57c08db80ce7f8004b8d4"
   },
   "app-document-compare": {
-    "tag": "v0.2.0",
-    "sha": "8eac6ac19d7c29733727bae7db99628540d58364",
-    "downport": "b353fb0f9fe1d29ee9b7769d963e3e21ac3196e1"
+    "tag": "v0.2.1",
+    "sha": "8a84adbf0e90cd00235babda2052ab1ea3192cfd",
+    "downport": "2a8fc870cdbe0503722ea09598753e9a7ebdbf4b"
   },
   "app-document-studio": {
-    "tag": "v0.8.0",
-    "sha": "e1e84bcaff758d9f3008fd974c4ef241a525cff9",
-    "downport": "aa19aa16c27a09ed24a64bf42158d49a742bdb92"
+    "tag": "v0.9.0",
+    "sha": "f6cf663a0de99424a53149cf29b99a5beb539c85",
+    "downport": "b0bc9204eea950acc684d8ea6e19679bf96b6573"
   },
   "app-docx-template-editor": {
-    "tag": "v0.5.0",
-    "sha": "f797a5cf287acb0b2298fd99b70287a7d18c84c3",
-    "downport": "8e99d82b168313467695e2fc7432ec0c019632ca"
+    "tag": "v0.5.1",
+    "sha": "8b830a0c367477ee5c0b368498973e6d85f34517",
+    "downport": "20999e6e2d3f7769917a7e779757c537ac1a55c9"
   },
   "app-einvoice-viewer": {
-    "tag": "v0.5.0",
-    "sha": "02e6aa294a80ca73b1bec31fb700680549b1dff6",
-    "downport": "dc8f857ab491168fbb42a97e0809ac05d9f6fb5c"
-  },
-  "app-html-editor": {
-    "tag": "v0.5.0",
-    "sha": "758a1929fad9eb801dae71662bb15474351b9e96",
-    "downport": "679f586602e9deb495d0dde11ef0a446e4c70868"
+    "tag": "v0.6.0",
+    "sha": "13824ef53b05a6780a7b8631c5c5aba5f58de4a9",
+    "downport": "6088913cdd2687cfd3ef8c685046840695bc6b95"
   },
   "app-label-editor": {
-    "tag": "v0.5.0",
-    "sha": "83347486c2b577341ae4d68f4fc79bb7a2742c13",
-    "downport": "99debbe8dbdccd73ec963c2990a6d209c59bdb65"
-  },
-  "app-output-manager": {
-    "tag": "v0.1.0",
-    "sha": "1a73b47e9a73f058789d4f7b23adc10ab60ce4d3",
-    "downport": "4cad241a423081b3d315557c8eb639a77b9a2613"
+    "tag": "v0.5.1",
+    "sha": "5922bf1b16f4d60e5cf29e137496152c0cf54906",
+    "downport": "1c12929e9e8baab6163de380e5564e79dbc347e4"
   },
   "app-pdf-form-editor": {
-    "tag": "v0.3.0",
-    "sha": "8355ca645d0691cafb4e6323e582b2b6c418465b",
-    "downport": "1aa4fcc19e65f9095953cc4d55e2f37c5c7e6e02"
+    "tag": "v0.3.1",
+    "sha": "ea375acac8f0ea97f5ee41b906bf9d6214b3a86f",
+    "downport": "259de9adc00728a391812aecabcef62ca04b83af"
   },
   "app-textblock-editor": {
-    "tag": "v0.5.0",
-    "sha": "80ee9e518a98dc9c6a11122c030f3c50ef475013",
-    "downport": "66a648261dd5b24c966141d8407746a2f1a506a7"
+    "tag": "v0.6.1",
+    "sha": "ede504926038886fd851ad81cb9d4d13765661ed",
+    "downport": "751e31f3520181aa8e26b66974a40d6862588475"
   },
   "samples": {
-    "tag": "v0.2.0",
-    "sha": "a50d6459d07cf23a1edf13a25d621d6236b320f2",
-    "downport": "b3058ba6533d282cdad883b6740b18ea2dcd4934"
+    "tag": "v0.2.1",
+    "sha": "7284ea7901a2c0b7071c36c6f15c017003d3a95e",
+    "downport": "302464d40a80bd465e7b2c1b159aebad76b01942"
   },
   "templates": {
-    "tag": "v0.7.0",
-    "sha": "303954287ebc788b116435cb22b9ab86ff147053"
+    "tag": "v0.8.0",
+    "sha": "0167fd48bbab747eac9b7d5f0080c60f2927f058"
   }
 }
