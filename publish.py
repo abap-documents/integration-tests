@@ -27,6 +27,10 @@ def number(tag):
 def pending(name,item):
     repo='repos/abap-documents/'+name
     log=gh('-H','Accept: application/vnd.github.raw+json',repo+'/contents/CHANGELOG.md',missing=True)
+    # changes under a heading without a number would be left out without a word
+    if re.search(r'^## +\[?Unreleased',log or '',re.I|re.M):
+        print(name+': CHANGELOG.md has a section Unreleased - give it a version to publish it')
+        return None
     found=re.search(r'^## +(\d+\.\d+\.\d+) *\n(.*?)(?=^## |\Z)',log or '',re.S|re.M)
     if not found or number(found.group(1))<=number(item['tag']):return None
     tag='v'+found.group(1)
