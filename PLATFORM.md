@@ -1,6 +1,14 @@
-# ABAP Documents 2027.4 preview
+# ABAP Documents preview
 
 This release combines the source pins in [releases.json](releases.json). Use [the installer](https://abap-documents.github.io/#install) for the installation order. Keep the chosen source family consistent. Copy your existing version list, export Studio projects and keep old templates before upgrading. In a separate checkout compare outputs using the same inputs. Restore the entire previous set and the original project files if values drift.
+
+## Upgrade from 2027.4
+
+- Seven packages are part of others now. Remove the old package before pulling the new release, because both contain the same class: abap-branding, abap-document-checks and abap-document-flow are in abap-business-documents 0.7, abap-document-archive in abap-output 0.5, abap-templates in abap-textblocks 0.4, app-output-manager in app-document-archive 0.2. The names of these classes stay. The editor of app-html-editor is the email frame of app-textblock-editor 0.6.
+- abap-layout 0.3 is JavaScript only and has no -702 tag. Remove the ABAP package; its class is in abap-business-documents 0.7.
+- `zabapdoc_cl_adoc_einv=>compare` has no parameter `language` any more: drop it from the call. `validate` checks more rules of EN 16931 and can report an invoice that passed before.
+- The PDF of abap-layout wraps lines between words and repeats the header of a table, so page breaks can move.
+- The packs of templates 0.8 are English only and are in `en/packs`.
 
 ## Upgrade to 2027.4
 

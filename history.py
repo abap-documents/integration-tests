@@ -24,8 +24,7 @@ for row in history:
     html+='<h3>'+row['run']+'</h3>'
     for m in row['measurements']:
         html+=f"""<p>{m['count']} lines <meter min="0" max="{peak}" value="{m['ms']}"></meter> {m['ms']:.1f} ms · {sum(m['sizes'].values())} bytes</p>"""
-html+='<h2>Visual references</h2><p>Mean RGB difference on a scale from 0 to 255. Inspect the images for small changes and clipping.</p>'
-for k,v in sorted(read(out/'visual.json').items()):
-    if k.endswith('.pdf'):continue
-    html+=f'<p><a href="{k}.png">{k}</a> · <a href="{k}-diff.png">Difference</a> {v:.2f}</p>'
+html+='<h2>Business packs</h2><p>Inspect the images for clipping.</p>'
+for item in read('.repos/templates/en/packs/index.json'):
+    html+=f'<p><a href="{item["id"]}.png">{item["id"]}</a> · {item["title"]}</p>'
 (out/'report.html').write_text(html+'</html>')

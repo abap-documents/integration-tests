@@ -1,7 +1,7 @@
 """Release a single immutable version to the local delivery preview."""
 from pathlib import Path
 import tempfile,sys,zipfile,json
-sys.path.extend(['.repos/abap-document-archive','.repos/abap-output/worker'])
+sys.path.append('.repos/abap-output/worker')
 from archive import Archive
 from preview import prepare
 with tempfile.TemporaryDirectory() as work:

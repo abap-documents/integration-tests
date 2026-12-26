@@ -69,6 +69,11 @@ run('npm','ci',cwd=biz)
 config=jsonc.loads((biz/'abaplint.jsonc').read_text())
 config['global']['files']='/combined/**/*.*'
 filters={'custom-controls':'/src/z2ui5_cl_cci*.clas.abap','ui-toolkit':'/src/00/**/*.*','abap2UI5':'/src/0[0-2]/**/*.*'}
+# Only what decides whether the packages compile together: each repository applies the
+# rules about style to its own source, with its own exceptions.
+compiles=('parser_error','check_syntax','unknown_types','uncaught_exception','implement_methods',
+    'method_implemented_twice','superclass_final','parser_missing_space')
+config['rules']={rule:config['rules'].get(rule,True) for rule in compiles}
 config['dependencies']=[{'url':v['url'],'folder':'/.repos/'+k,'files':filters.get(k,'/src/**/*.*')} for k,v in framework.items()]
 Path('lint.json').write_text(json.dumps(config,indent=2))
 run(biz/'node_modules/.bin/abaplint','lint.json')

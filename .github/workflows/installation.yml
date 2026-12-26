@@ -31,9 +31,8 @@ jobs:
       - run: node performance.mjs
       - run: python3 format_matrix.py
       - run: python3 quality.py
-      - run: python3 -m unittest discover -s .repos/abap-document-archive
       - run: python3 archive_flow.py
-      - run: node .repos/abap-document-flow/test.mjs
+      - run: node .repos/app-document-studio/web/flow/test.mjs
       - run: node .repos/app-document-compare/test.mjs
       - run: python3 english_check.py
         working-directory: .repos/templates
