@@ -18,12 +18,16 @@ class Rows(HTMLParser):
         if self.active:self.cells[-1]+=data
         self.text.append(data)
 
+def part(prefix,suffix):
+    # not with_suffix: a document number can hold a point
+    return prefix.with_name(prefix.name+suffix)
+
 def read(prefix):
-    xml=ET.parse(prefix.with_suffix('.xml'))
-    with zipfile.ZipFile(prefix.with_suffix('.docx')) as word:
+    xml=ET.parse(part(prefix,'.xml'))
+    with zipfile.ZipFile(part(prefix,'.docx')) as word:
         doc=' '.join(ET.fromstring(word.read('word/document.xml')).itertext())
-    pdf=subprocess.check_output(['pdftotext','-layout',prefix.with_suffix('.pdf'),'-'],text=True,timeout=60)
-    parser=Rows();parser.feed(prefix.with_suffix('.html').read_text())
+    pdf=subprocess.check_output(['pdftotext','-layout',part(prefix,'.pdf'),'-'],encoding='utf-8',timeout=60)
+    parser=Rows();parser.feed(part(prefix,'.html').read_text(encoding='utf-8'))
     return xml,pdf,doc,parser
 
 def compare(xml,pdf,doc,parser):
@@ -68,10 +72,11 @@ def compare(xml,pdf,doc,parser):
 
 def report(prefix):
     errors=compare(*read(prefix))
-    prefix.with_suffix('.diff.json').write_text(json.dumps(errors,indent=2))
-    prefix.with_suffix('.diff.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Comparison</title><h1>Comparison</h1><p>'+str(len(errors))+' differences</p><pre>'+html.escape(json.dumps(errors,indent=2,ensure_ascii=False))+'</pre></html>')
+    part(prefix,'.diff.json').write_text(json.dumps(errors,indent=2),encoding='utf-8')
+    part(prefix,'.diff.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Comparison</title><h1>Comparison</h1><p>'+str(len(errors))+' differences</p><pre>'+html.escape(json.dumps(errors,indent=2,ensure_ascii=False))+'</pre></html>',encoding='utf-8')
     return errors
 
 if __name__=='__main__':
+    if len(sys.argv)!=2:sys.exit('Usage: python3 compare.py <folder>/<common file name without extension>')
     errors=report(Path(sys.argv[1]))
     if errors:sys.exit(str(errors[:4]))

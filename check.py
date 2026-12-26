@@ -2,6 +2,7 @@
 from pathlib import Path
 import concurrent.futures, json, re, subprocess, shutil, sys, zipfile
 import xml.etree.ElementTree as ET
+import jsonc
 
 def run(*args, cwd='.'):
     subprocess.run(args,cwd=cwd,check=True)
@@ -65,7 +66,7 @@ for name in pins:
 print(len(objects),'distinct objects',flush=True)
 biz=root/'abap-business-documents'
 run('npm','ci',cwd=biz)
-config=read(biz/'abaplint.jsonc')
+config=jsonc.loads((biz/'abaplint.jsonc').read_text())
 config['global']['files']='/combined/**/*.*'
 filters={'custom-controls':'/src/z2ui5_cl_cci*.clas.abap','ui-toolkit':'/src/00/**/*.*','abap2UI5':'/src/0[0-2]/**/*.*'}
 config['dependencies']=[{'url':v['url'],'folder':'/.repos/'+k,'files':filters.get(k,'/src/**/*.*')} for k,v in framework.items()]

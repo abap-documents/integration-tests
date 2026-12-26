@@ -32,7 +32,7 @@ The scheduled and manual workflows also load the live site with Chromium. The sc
 
 Check paired 702 tags, packing slips, print sets, offline scan handling and six editor round trips.
 
-The synthetic-order artifact includes comparison.json. Its baseline comes from [run 51081769046](https://github.com/abap-documents/integration-tests/actions/runs/51081769046). Compare file sizes by format. Runner noise and cold starts affect timing. No timing threshold is applied.
+The synthetic-order artifact includes comparison.json. Its baseline comes from [run 51081769046](https://github.com/abap-documents/integration-tests/actions/runs/51081769046). Compare file sizes by format. Runner noise and cold starts affect timing. This comparison applies no timing threshold.
 
 Run python3 scans.py after check.py with Tesseract installed. The scan step records candidates for review, checks the row parser with a known line and rejects malformed and oversized input. It does not certify OCR accuracy. Hosted editor checks also confirm the snapshot label, nonempty content and project ID on return.
 
@@ -48,19 +48,19 @@ Check public declarations, price calculations up to 10,000 rows, six-format outp
 
 Open results/report.html after the workflow for charts and links to the visual differences. The workflow runs contracts.py after checkout. Inspect api.diff against the previous release, document any incompatible changes and run python3 contracts.py --record only after review. The normalized declarations are a conservative textual check. Formatting or additions may require review. The check cannot prove semantic compatibility.
 
-performance.mjs discards one warmup, measures seven full renderings at each size up to 100 lines and three calculation runs for 1,000 and 10,000 lines. performance.json reports median, nearest-rank p95, sampled process RSS and file sizes. The separate scenario.mjs benchmark retains the single-run series for historical context. No automatic SAP performance claim or timing threshold applies. format_matrix.py parses actual output, checks order identity in ZPL, reads SVG, checks line counts and compares totals in XML, PDF, DOCX and HTML. Visual differences cover the German packs and static reports. Human review is required for subtle layout changes.
+performance.mjs discards one warmup, measures seven full renderings at each size up to 100 lines three renderings of 1,000 lines and three calculation runs for 10,000 lines. performance.json reports median, nearest-rank p95, sampled process RSS and file sizes. The separate scenario.mjs benchmark retains the single-run series for historical context. quality.py stops when a median exceeds its budget. The numbers are no claim about SAP performance. format_matrix.py parses actual output, checks order identity in ZPL, reads SVG, checks line counts and compares totals in XML, PDF, DOCX and HTML. Visual differences cover the German packs and static reports. Human review is required for subtle layout changes.
 
 ## 2027.2 preview
 
-Run `python3 docdiff.py first.docx second.pdf --out review` for a text comparison. Supply `--profile fields.json` for custom labels and repeating fields. Use trusted profiles and a new output directory. Reports cover extracted content only. Inspect OCR manually. Run `python3 test_docdiff.py` for container, extraction, differences and error tests.
+Run `python3 docdiff.py first.docx second.pdf --out review` for a text comparison. Supply `--profile fields.json` for custom labels and repeating fields. Use trusted profiles and a new output directory. Reports cover extracted content only. Inspect OCR manually. Run `python3 -m unittest test_docdiff test_tools` for container, extraction, differences and error tests; it needs no checkout of the libraries.
 
 ## 2027.1 preview
 
-Use [the upgrade guide and readiness matrix](PLATFORM.md). The full renderer now runs through 1,000 positions. At 10,000 rows only calculation runs. The quality job emits timing warnings. It checks generated PDF pages against a coarse grayscale baseline and compares each generated summary against CII. Run `python3 compare.py results/lines-30` with Poppler installed for a JSON and printable HTML report. Use trusted synthetic files with a common stem. The normalized checks cover buyer, number, total and ordered line names and amounts. Quantity is compared in Word and PDF. This is specific to the included summaries. It does not interpret arbitrary layouts or validate legal compliance. The workflow also alters each of four formats separately to verify that differences are detected.
+Use [the upgrade guide and readiness matrix](PLATFORM.md). The full renderer now runs through 1,000 positions. At 10,000 rows only calculation runs. The quality job enforces the timing budgets and compares each generated summary against CII. visual.py checks generated PDF pages against a coarse grayscale baseline. Run `python3 compare.py results/lines-30` with Poppler installed for a JSON and printable HTML report. Use trusted synthetic files with a common stem. The normalized checks cover buyer, number, total and ordered line names and amounts. Quantity is compared in Word and PDF. This is specific to the included summaries. It does not interpret arbitrary layouts or validate legal compliance. The workflow also alters each of four formats separately to verify that differences are detected.
 
 [How to check documents locally](CHECKING.md)
 
-The hosted native.mjs test opens all six editors in sequence, requests a rendered file and checks the actual bytes inside the resulting project ZIP. For offline verification use STUDIO with a local root URL ending in a slash. In this mode the browser blocks requests outside that origin.
+The hosted native.mjs test opens all six editors in sequence, requests a rendered file and checks the actual bytes inside the resulting project ZIP. For offline verification use STUDIO with a local root URL ending in a slash, as for process.mjs and platform.mjs. native.mjs and platform.mjs then block requests outside that origin.
 
 ## Source SDK
 

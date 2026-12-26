@@ -1,4 +1,4 @@
-import json,tempfile,unittest,zipfile,subprocess
+import json,os,tempfile,unittest,zipfile,subprocess
 from pathlib import Path
 from docdiff import compare,extract
 
@@ -11,7 +11,7 @@ class TestDocuments(unittest.TestCase):
         self.first=self.write('first.txt','Invoice #RE-42\nPosition A1\nPosition A2\nTotal 33,33 EUR')
         self.second=self.write('other.xml','<d><InvoiceID>RE-42</InvoiceID><Product>A1</Product><Product>A2</Product><AmountDue>33.33</AmountDue></d>')
     def write(self,name,data):
-        path=self.root/name;path.write_text(data);return path
+        path=self.root/name;path.write_text(data,encoding='utf-8');return path
     def test_equivalent(self):
         h=self.write('a.html','<script>Total 20.00</script><p>Invoice RE-42</p><p>Item A1</p><p>Item A2</p><p>Total 33.33</p>')
         self.assertEqual(compare([self.first,self.second,h],self.profile),[])
@@ -42,6 +42,35 @@ class TestDocuments(unittest.TestCase):
             path=self.root/('a.'+suffix)
             with zipfile.ZipFile(path,'w') as z:z.writestr(member,data)
             self.assertEqual(extract(path),'Hello')
+    def archive(self,name,members):
+        path=self.root/name
+        with zipfile.ZipFile(path,'w') as z:
+            for member,data in members.items():z.writestr(member,data)
+        return path
+    def test_word_separators(self):
+        path=self.archive('a.docx',{'word/document.xml':'<d><p><pPr><tabs><tab/></tabs></pPr><r><t>Total</t><tab/><t>33.33</t></r><r><br/><t>To</t></r><r><t>day</t></r></p></d>'})
+        self.assertEqual(extract(path),'Total 33.33 Today')
+    def test_odt_headings_and_separators(self):
+        path=self.archive('a.odt',{'content.xml':'<d><h>Invoice</h><p>Total<tab/>33<span>.33</span><line-break/>EUR<s/>net</p></d>'})
+        self.assertEqual(extract(path),'Invoice\nTotal 33.33 EUR net')
+    def test_sheet_order(self):
+        sheet=lambda text:'<d><row><c t="inlineStr"><is><t>'+text+'</t></is></c></row></d>'
+        path=self.archive('a.xlsx',{f'xl/worksheets/sheet{n}.xml':sheet(str(n)) for n in (1,10,2)})
+        self.assertEqual(extract(path),'1\n2\n10')
+    def test_html_blocks(self):
+        page=self.write('a.html','<h4>Order</h4><h5>RE-42</h5><div>Total</div>33.33<table><tr><td>A1</td></tr></table>EUR')
+        self.assertEqual(extract(page).split(),['Order','RE-42','Total','33.33','A1','EUR'])
+    def test_existing_folder(self):
+        # 1 would say that the documents differ
+        r=subprocess.run(['python3','docdiff.py',self.first,self.first,'--out',self.root],capture_output=True,text=True)
+        self.assertEqual(r.returncode,2)
+        self.assertIn('new output folder',r.stderr)
+    def test_report_encoding(self):
+        a=self.write('a.txt','Łódź 東京');b=self.write('b.txt','Kraków')
+        env={**os.environ,'PYTHONUTF8':'0','PYTHONCOERCECLOCALE':'0','LC_ALL':'C'}
+        r=subprocess.run(['python3','docdiff.py',a,b,'--out',self.root/'out'],env=env)
+        self.assertEqual(r.returncode,1)
+        self.assertIn('東京',(self.root/'out/report.html').read_text(encoding='utf-8'))
     def test_report(self):
         for n,b in enumerate([self.first,self.second,self.write('broken.xml','<')]):
             folder=self.root/str(n)

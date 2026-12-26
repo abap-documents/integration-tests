@@ -5,6 +5,9 @@ from xml.etree import ElementTree as ET
 from decimal import Decimal
 import argparse, difflib, html, json, re, subprocess, sys, tempfile, unicodedata, zipfile
 
+# elements that stand on lines of their own: the text before and after is not one word
+BLOCKS=set('address article aside blockquote caption dd div dl dt figcaption figure footer form h1 h2 h3 h4 h5 h6 header hr li main nav ol p pre section table tr ul'.split())
+
 class Visible(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -16,11 +19,13 @@ class Visible(HTMLParser):
         if tag=='head':self.head=True
         elif tag not in ('title','meta','link','style','script','base','noscript','template'):self.head=False
         if tag in ('script','style','title','template'): self.hidden+=1
-        if tag in ('br','tr','div','li','p','section','h1','h2','h3'):self.data.append('\n')
+        if tag=='br' or tag in BLOCKS:self.data.append('\n')
         if tag in ('td','th'):self.data.append(' ')
     def handle_endtag(self,tag):
         if tag=='head':self.head=False
         if tag in ('script','style','title','template'):self.hidden=max(0,self.hidden-1)
+        if tag in BLOCKS:self.data.append('\n')
+        if tag in ('td','th'):self.data.append(' ')
     def handle_data(self,data):
         if not self.hidden and not self.head:self.data.append(data)
 
@@ -28,12 +33,30 @@ def xml(data):
     if b'<!DOCTYPE' in data.replace(b'\0',b'').upper():raise ValueError('DTD unsupported')
     return ET.fromstring(data)
 
+def word_text(paragraph):
+    # tabs and line breaks separate words; <w:tabs> only defines the tab stops
+    parts=[]
+    stops=set(paragraph.iterfind('.//{*}tabs/{*}tab'))
+    for node in paragraph.iter():
+        if node in stops:continue
+        name=node.tag.split('}')[-1]
+        if name=='t':parts.append(node.text or '')
+        elif name in ('tab','br','cr'):parts.append(' ')
+    return ''.join(parts)
+
+def odf_text(node):
+    parts=[node.text or '']
+    for child in node:
+        parts.append(' ' if child.tag.split('}')[-1] in ('s','tab','line-break') else odf_text(child))
+        parts.append(child.tail or '')
+    return ''.join(parts)
+
 def extract(path,ocr=None):
     f=Path(path).resolve()
     if not f.is_file() or f.stat().st_size>30_000_000:raise ValueError('File missing or exceeds 30 MB')
     ext=f.suffix.lower()
     def run(*cmd):
-        return subprocess.check_output(cmd,text=True,timeout=60)
+        return subprocess.check_output(cmd,encoding='utf-8',timeout=60)
     if ext=='.pdf':
         if not ocr:return run('pdftotext','-layout',f,'-')
         with tempfile.TemporaryDirectory() as tmp:
@@ -50,7 +73,7 @@ def extract(path,ocr=None):
             if ext=='.xlsx':
                 strings=[''.join(t.itertext()) for t in xml(z.read('xl/sharedStrings.xml'))] if 'xl/sharedStrings.xml' in z.namelist() else []
                 rows=[]
-                for name in sorted(n for n in z.namelist() if re.fullmatch(r'xl/worksheets/sheet\d+\.xml',n)):
+                for name in sorted((n for n in z.namelist() if re.fullmatch(r'xl/worksheets/sheet\d+\.xml',n)),key=lambda n:int(re.search(r'\d+',n)[0])):
                     for row in xml(z.read(name)).findall('.//{*}row'):
                         values=[]
                         for c in row.findall('{*}c'):
@@ -62,7 +85,9 @@ def extract(path,ocr=None):
                         rows.append(' '.join(values))
                 return '\n'.join(rows)
             names=['content.xml'] if ext=='.odt' else sorted(n for n in z.namelist() if re.fullmatch(r'word/(document|header\d+|footer\d+)\.xml',n))
-            return '\n'.join(''.join(p.itertext()) if ext=='.odt' else ''.join(t.text or '' for t in p.findall('.//{*}t')) for n in names for p in xml(z.read(n)).findall('.//{*}p'))
+            # a heading of ODT is <text:h>
+            tags,text=(('p','h'),odf_text) if ext=='.odt' else (('p',),word_text)
+            return '\n'.join(text(p) for n in names for p in xml(z.read(n)).iter() if p.tag.split('}')[-1] in tags)
     if ext in ('.xml','.svg'):
         return '\n'.join(n.tag.split('}')[-1]+' '+n.text.strip() for n in xml(f.read_bytes()).iter() if n.text and n.text.strip())
     if ext in ('.htm','.html'):
@@ -121,17 +146,19 @@ def main():
     parser.add_argument('--ocr')
     parser.add_argument('--out',type=Path,required=True)
     args=parser.parse_args()
-    args.out.mkdir(parents=True,exist_ok=False)
+    # exit code 1 says that the documents differ
+    try:args.out.mkdir(parents=True,exist_ok=False)
+    except OSError as exc:parser.error('Use a new output folder: '+str(exc))
     report={'files':[Path(f).name for f in args.files],'mode':'fields' if args.profile else 'text','ocr':args.ocr}
     try:
-        profile=json.loads(args.profile.read_text()) if args.profile else None
+        profile=json.loads(args.profile.read_text(encoding='utf-8')) if args.profile else None
         report['differences']=compare(args.files,profile,args.ocr)
         status=int(bool(report['differences']))
     except Exception as exc:
         report['error']=str(exc);status=2
     report['result']=['Equal','Different','Unreadable'][status]
     data=json.dumps(report,indent=2,ensure_ascii=False)
-    (args.out/'report.json').write_text(data)
-    (args.out/'report.html').write_text('<!doctype html><meta charset="utf-8"><title>Comparison</title><style>body{font:16px system-ui;margin:4vw}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>'+report['result']+'</h1><pre>'+html.escape(data)+'</pre>')
+    (args.out/'report.json').write_text(data,encoding='utf-8')
+    (args.out/'report.html').write_text('<!doctype html><meta charset="utf-8"><title>Comparison</title><style>body{font:16px system-ui;margin:4vw}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>'+report['result']+'</h1><pre>'+html.escape(data)+'</pre>',encoding='utf-8')
     print(report['result']);return status
 if __name__=='__main__':sys.exit(main())
